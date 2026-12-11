@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Kleiton Bortoli | Consultoria Estratégica &amp; Podcast ERA</title>
+  <meta name="description" content="Conheça Kleiton Bortoli, consultoria estratégica, mapa tático de operações, conteúdos e Podcast ERA (Excelência • Rebeldia • Arte).">
+  <meta name="theme-color" content="#080808">
+
+  <!-- Metadados de Compartilhamento & Redes Sociais -->
+  <meta property="og:site_name" content="Kleiton Bortoli | Consultoria Estratégica &amp; Podcast ERA">
+  <meta property="og:title" content="Kleiton Bortoli | Consultoria Estratégica &amp; Podcast ERA">
+  <meta property="og:description" content="Conheça Kleiton Bortoli, consultoria estratégica, mapa tático de operações, conteúdos e Podcast ERA (Excelência • Rebeldia • Arte).">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kleiton Bortoli | Consultoria Estratégica &amp; Podcast ERA">
+  <meta name="twitter:description" content="Conheça Kleiton Bortoli, consultoria estratégica, mapa tático de operações, conteúdos e Podcast ERA (Excelência • Rebeldia • Arte).">
+
+  <!-- Ícone Oficial Favicon SVG Monograma KB -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23080808' stroke='%23f4f4f2' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' font-family='sans-serif' font-weight='bold' font-size='15' fill='%23f4f4f2' text-anchor='middle' letter-spacing='0.5'%3EKB%3C/text%3E%3C/svg%3E">
+
+  <!-- Tipografia Documental de Alto Impacto + Mono Militar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS para o Mapa Tático Interativo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       TEMA OFICIAL: PODCAST ERA (EXCELÊNCIA • REBELDIA • ARTE)
+       Estética: Arquivo Documental P&B / FEB / Prata Metálica, Carvão & Aço
+       ========================================================================== */
+
+    :root {
+      --era-bg-black: #080808;
+      --era-bg-charcoal: #111111;
+      --era-bg-surface: #161616;
+      --era-bg-card: #1a1a1a;
+      --era-silver-light: #f4f4f2;
+      --era-silver-mid: #b5b5b0;
+      --era-silver-dark: #787873;
+      --era-border-metal: #2f2f2d;
+      --era-steel-bright: #dcdcd6;
+      --era-bronze-accent: #c5b37a;     /* Acento discreto de aço/bronze antigo */
+      --era-bronze-glow: rgba(197, 179, 122, 0.28);
+      --era-archive-glow: rgba(220, 220, 214, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Fundo Global P&B Documental com Granulação e Linhas de Filme Antigo */
+    body,
+    #app,
+    #root,
+    #kb-portal,
+    .workspace-container {
+      margin: 0;
+      min-height: 100%;
+      width: 100%;
+      background-color: var(--era-bg-black) !important;
+      color: var(--era-silver-light) !important;
+      font-family: 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.07) 0%, transparent 58%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 1px,
+          transparent 1px,
+          transparent 3px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.01) 0px,
+          rgba(255, 255, 255, 0.01) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Granulação sutil de película fotográfica em toda a viewport */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.045;
+      background-image:
+        radial-gradient(circle at 20% 30%, #ffffff 0.6px, transparent 0.7px),
+        radial-gradient(circle at 75% 65%, #ffffff 0.6px, transparent 0.7px),
+        radial-gradient(circle at 45% 85%, #d4d4d4 0.5px, transparent 0.6px);
+      background-size: 14px 14px, 19px 19px, 23px 23px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Tipografia de Impacto Condensada / Prata Escovada */
+    h1, h2, h3, .era-title {
+      font-family: 'Oswald', 'Anton', Impact, sans-serif !important;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      background: linear-gradient(180deg, #ffffff 12%, #c8c8c3 58%, #82827c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0px 4px 22px rgba(0, 0, 0, 0.92);
+      margin: 0;
+    }
+
+    /* Ênfase Metálica Prata-Aço / Bronze Fosco */
+    h1 em, h2 em, h3 span.silver-accent {
+      font-style: normal;
+      background: linear-gradient(180deg, #ffffff 0%, #dcdcd6 55%, #b5a672 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtítulos e Destaques de Arquivo */
+    .era-subtitle,
+    h4,
+    .badge,
+    .accent-text,
+    .kb-kicker,
+    .kb-index {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      color: var(--era-steel-bright) !important;
+      letter-spacing: 0.09em;
+    }
+
+    .bronze-tag {
+      color: var(--era-bronze-accent) !important;
+    }
+
+    /* Datas, Coordenadas e Metadados estilo Documento Militar / FEB */
+    .era-meta, time, .coordinates {
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.8rem;
+      color: var(--era-silver-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Cards e Painéis Laterais — Estilo Recorte Fotográfico / Trincheira */
+    .card, .panel, .sidebar, [class*="card"] {
+      background: linear-gradient(160deg, #1d1d1c 0%, #141413 100%) !important;
+      border: 1px solid var(--era-border-metal) !important;
+      border-left: 3px solid var(--era-steel-bright) !important;
+      border-radius: 2px !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover, [class*="card"]:hover {
+      border-color: var(--era-silver-light) !important;
+      border-left-color: var(--era-bronze-accent) !important;
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.95), 0 0 18px rgba(255, 255, 255, 0.06);
+    }
+
+    /* Tratamento Fotográfico P&B Documental de Alto Contraste */
+    .card img:not(.era-logo),
+    .episode-thumb,
+    .doc-photo-bw {
+      filter: grayscale(100%) contrast(128%) brightness(92%);
+      transition: filter 0.35s ease, transform 0.45s ease;
+    }
+
+    .card:hover img:not(.era-logo),
+    .episode-thumb:hover,
+    .card:hover .doc-photo-bw {
+      filter: grayscale(100%) contrast(138%) brightness(98%);
+    }
+
+    /* Botões Padrão ERA — Aço Escovado & Chumbo Documental */
+    button, .btn, [role="button"], .kb-button, .kb-head-cta {
+      font-family: 'Oswald', sans-serif !important;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, #272725 0%, #171716 100%) !important;
+      color: var(--era-silver-light) !important;
+      border: 1px solid #595955 !important;
+      border-radius: 2px !important;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .kb-button-primary,
+    .kb-head-cta {
+      background: linear-gradient(180deg, #f4f4f0 0%, #c6c6c0 100%) !important;
+      color: #090909 !important;
+      border: 1px solid #ffffff !important;
+      font-weight: 700;
+    }
+
+    button:hover, .btn:hover, [role="button"]:hover, .kb-button:hover, .kb-head-cta:hover,
+    button.active-filter {
+      background: linear-gradient(180deg, #ffffff 0%, #d4d4ce 100%) !important;
+      color: #080808 !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+    }
+
+    .kb-button.kb-outline {
+      background: rgba(20, 20, 19, 0.9) !important;
+      border: 1px solid #3f3f3c !important;
+      border-left: 2px solid var(--era-bronze-accent) !important;
+      color: var(--era-silver-light) !important;
+    }
+
+    .kb-button.kb-outline:hover {
+      background: linear-gradient(180deg, #f4f4f0 0%, #c6c6c0 100%) !important;
+      border-color: #ffffff !important;
+      color: #080808 !important;
+    }
+
+    /* ==========================================================================
+       ESTILIZAÇÃO DO MAPA TÁTICO LEAFLET — ARQUIVO P&B DOCUMENTAL / FEB
+       ========================================================================== */
+
+    .leaflet-tile-pane,
+    .map-tiles {
+      filter: grayscale(100%) invert(94%) contrast(132%) brightness(82%) sepia(12%);
+    }
+
+    .leaflet-container,
+    .map-container {
+      background: #0c0c0b !important;
+      border: 1px solid var(--era-border-metal);
+      box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.95);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .leaflet-popup-content-wrapper,
+    .leaflet-popup-tip {
+      background: #141413 !important;
+      color: var(--era-silver-light) !important;
+      border: 1px solid var(--era-steel-bright);
+      border-radius: 2px !important;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.96) !important;
+    }
+
+    .leaflet-popup-close-button {
+      color: var(--era-silver-light) !important;
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    .leaflet-bar a {
+      background-color: #181817 !important;
+      color: var(--era-silver-light) !important;
+      border-color: var(--era-border-metal) !important;
+      border-radius: 2px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+    }
+
+    .leaflet-bar a:hover {
+      background-color: var(--era-silver-light) !important;
+      color: #080808 !important;
+    }
+
+    /* Marcador Tático Metálico / Bronze */
+    .era-marker-pin {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .era-marker-core {
+      width: 12px;
+      height: 12px;
+      background-color: var(--era-silver-light);
+      border: 2px solid #080808;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
+      transform: rotate(45deg);
+      z-index: 2;
+    }
+
+    .era-marker-core.feb-core {
+      background-color: var(--era-bronze-accent);
+      box-shadow: 0 0 12px rgba(197, 179, 122, 0.75);
+    }
+
+    .era-marker-pulse {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      border: 1px solid rgba(244, 244, 242, 0.7);
+      transform: rotate(45deg);
+      animation: eraArchivePulse 2.3s infinite ease-out;
+      pointer-events: none;
+    }
+
+    @keyframes eraArchivePulse {
+      0% { transform: rotate(45deg) scale(0.65); opacity: 0.95; }
+      100% { transform: rotate(45deg) scale(1.75); opacity: 0; }
+    }
+
+    .tactical-grid-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 400;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.85);
+    }
+
+    /* ==========================================================================
+       ESTRUTURA, BORDAS RASGADAS DE ARQUIVO & EMBLEMAS DOCUMENTAIS
+       ========================================================================== */
+
+    .kb-shell {
+      width: min(1240px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      .kb-shell {
+        width: calc(100% - 28px);
+      }
+    }
+
+    .kb-signal {
+      background-color: #0e0e0d;
+      border-bottom: 1px solid var(--era-border-metal);
+      padding: 8px 0;
+    }
+
+    .kb-header {
+      height: 80px;
+      background: rgba(8, 8, 8, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--era-border-metal);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .kb-monogram {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(155deg, #242422 0%, #111110 100%);
+      border: 1px solid var(--era-silver-light);
+      color: var(--era-silver-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      position: relative;
+      border-radius: 2px;
+      box-shadow: inset 0 0 0 2px #080808, 0 0 12px rgba(255, 255, 255, 0.08);
+    }
+
+    .kb-monogram sup {
+      position: absolute;
+      right: -7px;
+      top: -8px;
+      color: var(--era-bronze-accent);
+      font-size: 13px;
+    }
+
+    .kb-nav-link {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--era-silver-mid);
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .kb-nav-link:hover {
+      color: var(--era-silver-light);
+    }
+
+    .kb-hero {
+      position: relative;
+      border-bottom: 1px solid var(--era-border-metal);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 32%, rgba(255, 255, 255, 0.06) 0%, transparent 48%),
+        linear-gradient(135deg, #080808 0%, #121211 55%, #090909 100%);
+    }
+
+    .kb-grid-decoration {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at 65% 35%, black 22%, transparent 82%);
+      pointer-events: none;
+    }
+
+    /* Moldura de Fotografia Antiga / Recorte de Trincheira */
+    .kb-mission-image {
+      position: relative;
+      padding: 12px;
+      background: linear-gradient(165deg, #222220 0%, #121211 100%) !important;
+      border: 1px solid #454542 !important;
+    }
+
+    .kb-mission-image::before,
+    .kb-mission-image::after {
+      content: '✦';
+      position: absolute;
+      color: var(--era-silver-light);
+      font-size: 16px;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .kb-mission-image::before { top: -12px; left: -10px; }
+    .kb-mission-image::after { bottom: -12px; right: -10px; }
+
+    /* Recorte irregular sutil simulando borda de fotografia de arquivo */
+    .torn-archive-frame {
+      clip-path: polygon(
+        0% 1.5%, 8% 0%, 19% 2%, 34% 0.5%, 52% 1.8%, 71% 0.4%, 88% 1.6%, 100% 0.8%,
+        99.2% 18%, 100% 42%, 98.8% 68%, 100% 88%, 99% 98.5%,
+        83% 100%, 64% 98.6%, 45% 100%, 26% 98.5%, 11% 99.8%, 0% 98.8%,
+        0.7% 74%, 0% 49%, 0.8% 24%
+      );
+    }
+
+    .kb-scope {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 48%, rgba(0, 0, 0, 0.72) 100%),
+        linear-gradient(0deg, rgba(8, 8, 8, 0.88) 0%, transparent 32%);
+    }
+
+    /* Faixa Ticker em Movimento — Prata Escovada & Carvão */
+    .kb-ticker {
+      background: linear-gradient(90deg, #151514 0%, #222220 50%, #151514 100%);
+      border-top: 1px solid #484845;
+      border-bottom: 1px solid #484845;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .kb-ticker-track {
+      white-space: nowrap;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.17em;
+      color: var(--era-silver-light);
+      animation: kbMarch 38s linear infinite;
+    }
+
+    .kb-ticker-track span.bullet {
+      color: var(--era-bronze-accent);
+      margin: 0 14px;
+    }
+
+    @keyframes kbMarch {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Emblema Circular Oficial "EXCELÊNCIA • REBELDIA • ARTE" */
+    .era-medallion-wrapper {
+      position: relative;
+      width: min(325px, 100%);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .era-medallion-outer {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 10px;
+      background: linear-gradient(145deg, #d8d8d2 0%, #6e6e69 38%, #262624 72%, #b5b5b0 100%);
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.95),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .era-medallion-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, #232321 0%, #10100f 72%, #080808 100%);
+      border: 2px solid #8a8a84;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Carimbo Operação Brasil */
+    .kb-stamp {
+      aspect-ratio: 1;
+      width: 220px;
+      border: 5px double var(--era-silver-light);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      text-align: center;
+      transform: rotate(6deg);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, rgba(12, 12, 11, 0.96) 82%);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Peças Conceituais da Loja em Estética P&B / Prata / Chumbo */
+    .kb-shirt {
+      width: 215px;
+      height: 255px;
+      clip-path: polygon(23% 0, 39% 0, 45% 9%, 55% 9%, 61% 0, 77% 0, 100% 19%, 82% 42%, 77% 35%, 77% 100%, 23% 100%, 23% 35%, 18% 42%, 0 19%);
+      background: linear-gradient(160deg, #272725 0%, #111110 100%);
+      border-top: 2px solid var(--era-silver-light);
+      color: var(--era-silver-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      filter: drop-shadow(0 16px 18px rgba(0, 0, 0, 0.95));
+    }
+
+    .kb-cap {
+      height: 175px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      filter: drop-shadow(0 16px 16px rgba(0, 0, 0, 0.9));
+    }
+
+    .kb-cap-crown {
+      width: 180px;
+      height: 132px;
+      background: linear-gradient(145deg, #2b2b29, #121211);
+      border-radius: 110px 110px 26px 26px;
+      display: grid;
+      place-items: center;
+      color: var(--era-silver-light);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      border: 1px solid var(--era-silver-mid);
+    }
+
+    .kb-cap-brim {
+      width: 224px;
+      height: 32px;
+      background: linear-gradient(#1f1f1d, #0b0b0a);
+      border-bottom: 2px solid var(--era-silver-light);
+      border-radius: 12px 12px 70% 70%;
+      transform: skewX(-10deg);
+      margin-top: -6px;
+    }
+
+    .terminal-cursor {
+      display: inline-block;
+      color: var(--era-silver-light);
+      animation: kbBlink 0.85s steps(1) infinite;
+    }
+
+    @keyframes kbBlink {
+      50% { opacity: 0; }
+    }
+
+    .dossier-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .dossier-scroll::-webkit-scrollbar-track {
+      background: #0f0f0e;
+    }
+    .dossier-scroll::-webkit-scrollbar-thumb {
+      background: var(--era-silver-mid);
+    }
+
+    .card.active-dossier {
+      border-color: #ffffff !important;
+      border-left-color: var(--era-bronze-accent) !important;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, #181817 100%) !important;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <div id="kb-portal" class="workspace-container">
+
+    <!-- BARRA DE SINAL DOCUMENTAL / COORDENADAS -->
+    <div class="kb-signal">
+      <div class="kb-shell flex flex-wrap items-center justify-between gap-3">
+        <span class="era-meta flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#f4f4f2] animate-pulse"></span>
+          TRANSMISSÃO ABERTA // BRASIL
+        </span>
+        <span class="coordinates hidden sm:inline-block">
+          COORD: 28°47'02"S 51°36'36"W <span class="bronze-tag">•</span> EXCELÊNCIA <span class="bronze-tag">•</span> REBELDIA <span class="bronze-tag">•</span> ARTE <span class="bronze-tag">•</span> PODCAST ERA
+        </span>
+      </div>
+    </div>
+
+    <!-- CABEÇALHO PRINCIPAL FIXO -->
+    <header class="kb-header" id="inicio">
+      <div class="kb-shell h-full flex items-center justify-between gap-4">
+        <a href="#inicio" class="flex items-center gap-3 no-underline group">
+          <span class="kb-monogram">KB<sup>✳</sup></span>
+          <div class="leading-none">
+            <span class="block font-['Oswald'] text-lg font-bold tracking-wider text-[#f4f4f2]">KLEITON BORTOLI</span>
+            <span class="era-meta text-[11px] bronze-tag">// PODCAST ERA • FEB</span>
+          </div>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center gap-5" aria-label="Navegação principal">
+          <a class="kb-nav-link" href="#manifesto">MANIFESTO</a>
+          <a class="kb-nav-link" href="#servicos">SERVIÇOS</a>
+          <a class="kb-nav-link" href="#conteudo">CONTEÚDO</a>
+          <a class="kb-nav-link" href="#era">PODCAST ERA</a>
+          <a class="kb-nav-link" href="#loja">LOJA</a>
+          <a class="kb-nav-link text-[#f4f4f2] font-semibold" href="#mapa-tatico">⌖ MAPA TÁTICO</a>
+          <a class="kb-nav-link" href="#comunidade">COMUNIDADE</a>
+        </nav>
+
+        <!-- Botão CTA Desktop & Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <a class="kb-head-cta hidden sm:inline-flex px-4 py-2.5 text-xs font-bold" href="#contato">
+            INICIAR CONVERSA ↗
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden px-3 py-2 text-sm" aria-label="Abrir menu de navegação">
+            ☰ MENU
+          </button>
+        </div>
+      </div>
+
+      <!-- Gaveta de Navegação Mobile -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden bg-[#141413] border-b border-[#f4f4f2] px-6 py-5 shadow-2xl">
+        <nav class="flex flex-col gap-3">
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d]" href="#manifesto">01 / MANIFESTO</a>
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d]" href="#servicos">02 / SERVIÇOS</a>
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d]" href="#conteudo">03 / TRANSMISSÕES</a>
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d]" href="#era">04 / PODCAST ERA</a>
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d]" href="#loja">05 / LOJA CONCEITO</a>
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d] text-[#f4f4f2]" href="#mapa-tatico">06 / MAPA TÁTICO ERA</a>
+          <a class="kb-nav-link py-2 border-b border-[#2f2f2d]" href="#comunidade">07 / COMUNIDADE</a>
+          <a class="kb-nav-link py-2" href="#contato">08 / CONTATO</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================================================================
+           HERO: OPERAÇÃO CONHECIMENTO SEM FRONTEIRAS
+           =================================================================== -->
+      <section class="kb-hero">
+        <div class="kb-grid-decoration"></div>
+
+        <div class="kb-shell py-14 md:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+          <!-- Coluna de Texto (7 colunas) -->
+          <div class="lg:col-span-7">
+            <p class="kb-kicker text-xs md:text-sm mb-4 flex items-center gap-2">
+              <span>▰ OPERAÇÃO: CONHECIMENTO SEM FRONTEIRAS</span>
+              <span class="era-meta text-xs bronze-tag">/001 • A COBRA ESTÁ FUMANDO</span>
+            </p>
+
+            <h1 class="text-5xl sm:text-7xl xl:text-[88px] leading-[0.94] mb-6">
+              O FUTURO<br>
+              NÃO PEDE<br>
+              <em>PERMISSÃO.</em>
+            </h1>
+
+            <p class="text-[#cfcfca] text-base sm:text-lg max-w-xl leading-relaxed mb-8">
+              Ideias atravessam fronteiras. Tecnologia ganha propósito. Estratégia vira ação. Para quem prefere construir o próximo movimento.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mb-10">
+              <a class="kb-button kb-button-primary px-6 py-3.5 text-sm font-bold" href="#servicos">
+                EXPLORAR CONSULTORIA <span class="text-lg leading-none">↗</span>
+              </a>
+              <a class="kb-button kb-outline px-6 py-3.5 text-sm font-bold" href="#mapa-tatico">
+                ⌖ ABRIR MAPA TÁTICO
+              </a>
+              <a class="kb-button kb-outline px-5 py-3.5 text-sm font-bold" href="#conteudo">
+                ▶ ACESSAR CONTEÚDOS
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-[#2f2f2d]">
+              <span class="era-meta text-xs"><strong class="text-[#f4f4f2]">01</strong> / VISÃO INDEPENDENTE</span>
+              <span class="era-meta text-xs"><strong class="text-[#f4f4f2]">02</strong> / TECNOLOGIA</span>
+              <span class="era-meta text-xs"><strong class="text-[#f4f4f2]">03</strong> / BRASIL</span>
+            </div>
+          </div>
+
+          <!-- Coluna Quadro Documental P&B Inspirado na FEB & Emblema ERA (5 colunas) -->
+          <div class="lg:col-span-5">
+            <div class="card kb-mission-image max-w-md mx-auto lg:max-w-none">
+              <div class="flex items-center justify-between px-2 py-2 border-b border-[#2f2f2d] mb-2">
+                <span class="era-meta text-[11px] text-[#f4f4f2]">● ARQUIVO DOCUMENTAL // FEB-ERA</span>
+                <span class="coordinates text-[11px] bronze-tag">A COBRA ESTÁ FUMANDO</span>
+              </div>
+
+              <div class="relative h-[410px] sm:h-[475px] bg-[#0d0d0c] overflow-hidden torn-archive-frame border border-[#3a3a37]">
+                <!-- Composição Documental em P&B de Alta Contraste (SVG / Arquivo Visual) -->
+                <svg viewBox="0 0 500 560" class="w-full h-full object-cover doc-photo-bw" role="img" aria-label="Composição documental em preto e branco com emblema Podcast ERA, Excelência, Rebeldia e Arte e insígnia Brasil">
+                  <defs>
+                    <linearGradient id="bgSteel" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#2c2c2a"/>
+                      <stop offset="50%" stop-color="#141413"/>
+                      <stop offset="100%" stop-color="#262624"/>
+                    </linearGradient>
+                    <linearGradient id="ringMetal" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#f2f2ee"/>
+                      <stop offset="45%" stop-color="#9e9e98"/>
+                      <stop offset="100%" stop-color="#454542"/>
+                    </linearGradient>
+                    <radialGradient id="discDark" cx="50%" cy="42%" r="55%">
+                      <stop offset="0%" stop-color="#292927"/>
+                      <stop offset="80%" stop-color="#111110"/>
+                      <stop offset="100%" stop-color="#070706"/>
+                    </radialGradient>
+                    <path id="topArcText" d="M 118,295 A 132,132 0 1,1 382,295"/>
+                  </defs>
+
+                  <!-- Fundo de arquivo fotográfico rasgado -->
+                  <rect width="500" height="560" fill="url(#bgSteel)"/>
+
+                  <!-- Painel esquerdo: silhueta documental de pracinha & canhão -->
+                  <rect x="14" y="22" width="195" height="516" fill="#181817" stroke="#4a4a47" stroke-width="1.5"/>
+                  <g opacity="0.55" fill="#70706b">
+                    <!-- Capacete estilo M1 -->
+                    <path d="M55,145 Q105,90 155,145 L165,158 L45,158 Z"/>
+                    <rect x="42" y="156" width="126" height="8" rx="2"/>
+                    <!-- Ombros e farda -->
+                    <path d="M40,250 Q105,195 170,250 L185,430 L28,430 Z"/>
+                    <!-- Cano de peça de artilharia -->
+                    <rect x="18" y="425" width="185" height="36" rx="4" transform="rotate(-14 110 440)" fill="#52524e"/>
+                  </g>
+                  <text x="110" y="495" text-anchor="middle" fill="#b5b5b0" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2">DOC. 1944–1945</text>
+
+                  <!-- Painel direito: arquivo documental com fuzil & ave -->
+                  <rect x="291" y="22" width="195" height="516" fill="#181817" stroke="#4a4a47" stroke-width="1.5"/>
+                  <g opacity="0.55" fill="#70706b">
+                    <!-- Capacete e perfil -->
+                    <path d="M345,140 Q392,88 442,140 L448,154 L338,154 Z"/>
+                    <ellipse cx="395" cy="182" rx="26" ry="34"/>
+                    <!-- Torso -->
+                    <path d="M335,255 Q395,210 452,255 L468,440 L322,440 Z"/>
+                    <!-- Fuzil diagonal -->
+                    <line x1="315" y1="470" x2="458" y2="165" stroke="#8a8a85" stroke-width="8"/>
+                    <!-- Silhueta de ave no topo -->
+                    <ellipse cx="458" cy="145" rx="18" ry="11" transform="rotate(-25 458 145)"/>
+                    <polygon points="472,148 492,155 470,158"/>
+                  </g>
+                  <text x="390" y="495" text-anchor="middle" fill="#b5b5b0" font-family="'JetBrains Mono', monospace" font-size="11" letter-spacing="2">TRINCHEIRA P&amp;B</text>
+
+                  <!-- Insígnia Superior da Cobra Fumando ("BRASIL") -->
+                  <g transform="translate(192, 10)">
+                    <polygon points="16,4 100,4 112,22 112,112 58,136 4,112 4,22" fill="#171716" stroke="#d4d4ce" stroke-width="3"/>
+                    <text x="58" y="25" text-anchor="middle" fill="#f4f4f2" font-family="'Oswald', sans-serif" font-size="15" font-weight="700" letter-spacing="2">BRASIL</text>
+                    <!-- Cobra estilizada -->
+                    <path d="M58,42 C76,42 78,60 58,64 C38,68 38,88 58,92 C72,95 76,108 62,116" fill="none" stroke="#e5e5e0" stroke-width="6.5" stroke-linecap="round"/>
+                    <circle cx="58" cy="41" r="7" fill="#f4f4f2"/>
+                    <!-- Cachimbo fumegante -->
+                    <rect x="64" y="41" width="14" height="4" fill="#c5b37a"/>
+                    <rect x="74" y="34" width="5" height="9" fill="#c5b37a"/>
+                  </g>
+
+                  <!-- Emblema Circular Central: EXCELÊNCIA • REBELDIA • ARTE -->
+                  <circle cx="250" cy="295" r="154" fill="url(#ringMetal)" stroke="#080808" stroke-width="4"/>
+                  <circle cx="250" cy="295" r="142" fill="#121211" stroke="#4a4a47" stroke-width="2"/>
+                  <circle cx="250" cy="295" r="118" fill="url(#discDark)" stroke="#9e9e98" stroke-width="2"/>
+
+                  <!-- Texto curvo no anel superior -->
+                  <text fill="#0d0d0c" font-family="'Oswald', sans-serif" font-size="16" font-weight="700" letter-spacing="4">
+                    <textPath href="#topArcText" startOffset="50%" text-anchor="middle">
+                      EXCELÊNCIA • REBELDIA • ARTE
+                    </textPath>
+                  </text>
+
+                  <!-- Punho erguido ao centro -->
+                  <g transform="translate(218, 202)" fill="#f4f4f2" stroke="#0a0a0a" stroke-width="2">
+                    <rect x="8" y="10" width="48" height="36" rx="8"/>
+                    <rect x="14" y="44" width="36" height="22" rx="4"/>
+                    <line x1="18" y1="10" x2="18" y2="28" stroke="#181817" stroke-width="2"/>
+                    <line x1="30" y1="10" x2="30" y2="28" stroke="#181817" stroke-width="2"/>
+                    <line x1="42" y1="10" x2="42" y2="28" stroke="#181817" stroke-width="2"/>
+                  </g>
+
+                  <!-- Título PODCAST ERA no centro inferior do medalhão -->
+                  <text x="250" y="294" text-anchor="middle" fill="#dcdcd6" font-family="'Oswald', sans-serif" font-size="15" font-weight="700" letter-spacing="5">
+                    PODCAST
+                  </text>
+                  <text x="250" y="334" text-anchor="middle" fill="#ffffff" font-family="'Anton', 'Oswald', sans-serif" font-size="44" font-weight="700" letter-spacing="2">
+                    ERA
+                  </text>
+
+                  <!-- Coroa de louros na base -->
+                  <g fill="none" stroke="#dcdcd6" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M250,378 Q205,375 178,342"/>
+                    <path d="M250,378 Q295,375 322,342"/>
+                    <ellipse cx="222" cy="374" rx="8" ry="3.5" transform="rotate(-12 222 374)" fill="#dcdcd6"/>
+                    <ellipse cx="202" cy="365" rx="8" ry="3.5" transform="rotate(-25 202 365)" fill="#dcdcd6"/>
+                    <ellipse cx="187" cy="352" rx="8" ry="3.5" transform="rotate(-38 187 352)" fill="#dcdcd6"/>
+                    <ellipse cx="278" cy="374" rx="8" ry="3.5" transform="rotate(12 278 374)" fill="#dcdcd6"/>
+                    <ellipse cx="298" cy="365" rx="8" ry="3.5" transform="rotate(25 298 365)" fill="#dcdcd6"/>
+                    <ellipse cx="313" cy="352" rx="8" ry="3.5" transform="rotate(38 313 352)" fill="#dcdcd6"/>
+                  </g>
+                </svg>
+
+                <div class="kb-scope"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end pointer-events-none">
+                  <span class="bg-[#080808]/90 border border-[#5a5a56] px-2.5 py-1 era-meta text-[10px] text-[#f4f4f2]">
+                    EXCELÊNCIA • REBELDIA • ARTE
+                  </span>
+                  <span class="bg-[#080808]/90 border border-[#3a3a37] px-2 py-1 coordinates text-[10px] bronze-tag">
+                    ARQUIVO // 001
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between px-2 pt-2.5 mt-2 border-t border-[#2f2f2d]">
+                <span class="era-meta text-[11px]">CONHECIMENTO SEM FRONTEIRAS</span>
+                <span class="era-meta text-[11px] bronze-tag">◆ BRASIL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAIXA TICKER CONTÍNUA -->
+        <div class="kb-ticker">
+          <div class="kb-ticker-track">
+            EXCELÊNCIA <span class="bullet">•</span> REBELDIA <span class="bullet">•</span> ARTE <span class="bullet">•</span> A COBRA ESTÁ FUMANDO <span class="bullet">•</span> PODCAST ERA <span class="bullet">•</span> PENSAMENTO INDEPENDENTE <span class="bullet">•</span> TECNOLOGIA PARA O BRASIL <span class="bullet">•</span>
+            EXCELÊNCIA <span class="bullet">•</span> REBELDIA <span class="bullet">•</span> ARTE <span class="bullet">•</span> A COBRA ESTÁ FUMANDO <span class="bullet">•</span> PODCAST ERA <span class="bullet">•</span> PENSAMENTO INDEPENDENTE <span class="bullet">•</span> TECNOLOGIA PARA O BRASIL <span class="bullet">•</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           01 / O MANIFESTO
+           =================================================================== -->
+      <section id="manifesto" class="py-20 md:py-28 bg-[#10100f] border-b border-[#2f2f2d]">
+        <div class="kb-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-4">
+            <p class="kb-index text-sm mb-4">[ 01 / O MANIFESTO ]</p>
+            <div class="font-['Oswald'] text-[130px] sm:text-[180px] leading-none text-[#f4f4f2]/15 select-none">
+              ✳
+            </div>
+            <p class="era-meta text-xs mt-2 bronze-tag">ARQUIVO DOUTRINÁRIO // KB-ERA</p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <p class="era-subtitle text-sm sm:text-base mb-3 bronze-tag">
+              NÃO É SOBRE ESPERAR A PRÓXIMA REVOLUÇÃO.
+            </p>
+            <h2 class="text-4xl sm:text-6xl lg:text-7xl leading-[0.98] mb-6">
+              É SOBRE <em>PARTICIPAR</em> DELA.
+            </h2>
+            <p class="text-[#c6c6c1] text-base sm:text-lg leading-relaxed max-w-2xl mb-10">
+              Uma visão que conecta ideias globais, tecnologia e aplicação prática no Brasil. Aqui, o acesso ao conhecimento é ponto de partida — nunca a linha de chegada.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[#2f2f2d]">
+              <div class="card p-4">
+                <span class="era-meta text-[11px] bronze-tag block mb-1">FASE 01</span>
+                <strong class="font-['Oswald'] text-2xl tracking-wider text-white">OBSERVAR.</strong>
+              </div>
+              <div class="card p-4">
+                <span class="era-meta text-[11px] bronze-tag block mb-1">FASE 02</span>
+                <strong class="font-['Oswald'] text-2xl tracking-wider text-white">DECODIFICAR.</strong>
+              </div>
+              <div class="card p-4">
+                <span class="era-meta text-[11px] bronze-tag block mb-1">FASE 03</span>
+                <strong class="font-['Oswald'] text-2xl tracking-wider text-white">TRANSFORMAR.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           02 / ATUAÇÃO & SERVIÇOS
+           =================================================================== -->
+      <section id="servicos" class="py-20 md:py-28 border-b border-[#2f2f2d]">
+        <div class="kb-shell">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kb-index text-sm mb-3">[ 02 / ATUAÇÃO ]</p>
+              <h2 class="text-4xl sm:text-6xl leading-none">
+                DA IDEIA À <em>OPERAÇÃO.</em>
+              </h2>
+            </div>
+            <p class="text-[#b5b5b0] text-sm sm:text-base max-w-md leading-relaxed">
+              Estratégia e proximidade para conectar possibilidades a decisões. Conheça os formatos de trabalho em campo.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Card 01 -->
+            <article class="card p-7 flex flex-col justify-between min-h-[340px]">
+              <div class="flex items-start justify-between">
+                <span class="era-subtitle text-xs tracking-widest bronze-tag">01 / SOLUÇÃO PRINCIPAL</span>
+                <span class="font-['Oswald'] text-4xl text-[#f4f4f2] leading-none">↗</span>
+              </div>
+              <div class="my-6">
+                <h3 class="text-4xl sm:text-5xl mb-4">CONSULTORIA<span class="silver-accent">.</span></h3>
+                <p class="text-[#c2c2bd] text-sm sm:text-base leading-relaxed">
+                  Uma visão independente para investigar desafios, identificar caminhos e estruturar os próximos passos com precisão estratégica.
+                </p>
+              </div>
+              <a href="#contato" class="pt-4 border-t border-[#2f2f2d] flex items-center justify-between era-subtitle text-xs hover:underline">
+                <span>CONVERSAR SOBRE UM PROJETO</span>
+                <span class="text-lg">↗</span>
+              </a>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="card p-7 flex flex-col justify-between min-h-[340px]">
+              <div class="flex items-start justify-between">
+                <span class="era-subtitle text-xs tracking-widest bronze-tag">02 / SOLUÇÃO CONTÍNUA</span>
+                <span class="font-['Oswald'] text-4xl text-[#f4f4f2] leading-none">⌁</span>
+              </div>
+              <div class="my-6">
+                <h3 class="text-4xl sm:text-5xl mb-4">ASSESSORIA<span class="silver-accent">.</span></h3>
+                <p class="text-[#c2c2bd] text-sm sm:text-base leading-relaxed">
+                  Orientação e acompanhamento próximo para organizar prioridades, validar tecnologias e avançar com clareza nas decisões.
+                </p>
+              </div>
+              <a href="#contato" class="pt-4 border-t border-[#2f2f2d] flex items-center justify-between era-subtitle text-xs hover:underline">
+                <span>EXPLORAR A ASSESSORIA</span>
+                <span class="text-lg">↗</span>
+              </a>
+            </article>
+
+            <!-- Card 03 -->
+            <article class="card p-7 flex flex-col justify-between min-h-[340px]">
+              <div class="flex items-start justify-between">
+                <span class="era-subtitle text-xs tracking-widest bronze-tag">03 / ECOSSISTEMA</span>
+                <span class="font-['Oswald'] text-4xl text-[#f4f4f2] leading-none">◎</span>
+              </div>
+              <div class="my-6">
+                <h3 class="text-4xl sm:text-5xl mb-4">COMUNIDADE<span class="silver-accent">.</span></h3>
+                <p class="text-[#c2c2bd] text-sm sm:text-base leading-relaxed">
+                  Um ponto de encontro para repertório de trincheira, troca de experiências práticas e acesso a novas perspectivas no Brasil.
+                </p>
+              </div>
+              <a href="#comunidade" class="pt-4 border-t border-[#2f2f2d] flex items-center justify-between era-subtitle text-xs hover:underline">
+                <span>CONHECER A PROPOSTA</span>
+                <span class="text-lg">↗</span>
+              </a>
+            </article>
+          </div>
+
+          <p class="era-meta text-xs mt-6 text-[#8c8c87]">
+            * FORMATO, ESCOPO E DISPONIBILIDADE DOS SERVIÇOS SÃO DEFINIDOS DIRETAMENTE. NENHUM PREÇO OU RESULTADO É PRESUMIDO.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           03 / TRANSMISSÕES & CANAIS (YOUTUBE / INSTAGRAM)
+           =================================================================== -->
+      <section id="conteudo" class="py-20 md:py-28 bg-[#10100f] border-b border-[#2f2f2d]">
+        <div class="kb-shell">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kb-index text-sm mb-3">[ 03 / TRANSMISSÕES ]</p>
+              <h2 class="text-4xl sm:text-6xl leading-none">
+                IDEIAS <em>EM MOVIMENTO.</em>
+              </h2>
+            </div>
+            <p class="text-[#b5b5b0] text-sm sm:text-base max-w-md leading-relaxed">
+              Vídeos, ensaios documentais, bastidores e conversas — conteúdo que transita entre diferentes frentes digitais.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Canal YouTube -->
+            <a
+              href="https://www.youtube.com/@kleitonbortoli"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card p-8 min-h-[340px] flex flex-col justify-between no-underline group"
+            >
+              <div class="flex items-center justify-between">
+                <span class="era-meta text-xs bronze-tag">CANAL OFICIAL // KLEITON BORTOLI</span>
+                <span class="font-['Oswald'] text-2xl text-[#f4f4f2]">↗</span>
+              </div>
+
+              <div class="self-end my-4 w-20 h-20 bg-[#141413] border border-[#8a8a84] flex items-center justify-center text-3xl text-[#f4f4f2] group-hover:scale-105 transition-transform">
+                ▶
+              </div>
+
+              <div>
+                <span class="era-subtitle text-xs block mb-1 bronze-tag">01 / VÍDEOS &amp; EPISÓDIOS</span>
+                <h3 class="text-5xl sm:text-6xl mb-3">YOUTUBE<span class="silver-accent">.</span></h3>
+                <p class="text-[#bdbdb8] text-sm sm:text-base mb-5">
+                  Explore os vídeos completos, análises estratégicas e transmissões do canal oficial.
+                </p>
+                <span class="era-subtitle text-xs inline-flex items-center gap-2 border-t border-[#2f2f2d] pt-3 w-full">
+                  ACESSAR CANAL OFICIAL <span>↗</span>
+                </span>
+              </div>
+            </a>
+
+            <!-- Canal Instagram -->
+            <a
+              href="https://www.instagram.com/reel/DeLQhvrTkAJ/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card p-8 min-h-[340px] flex flex-col justify-between no-underline group"
+            >
+              <div class="flex items-center justify-between">
+                <span class="era-meta text-xs bronze-tag">INSTAGRAM // RECORTES &amp; BASTIDORES</span>
+                <span class="font-['Oswald'] text-2xl text-[#f4f4f2]">↗</span>
+              </div>
+
+              <div class="self-end my-4 w-20 h-20 bg-[#141413] border border-[#8a8a84] flex items-center justify-center text-4xl text-[#f4f4f2] group-hover:scale-105 transition-transform">
+                ◎
+              </div>
+
+              <div>
+                <span class="era-subtitle text-xs block mb-1 bronze-tag">02 / REELS &amp; CARROSSÉIS</span>
+                <h3 class="text-5xl sm:text-6xl mb-3">INSTAGRAM<span class="silver-accent">.</span></h3>
+                <p class="text-[#bdbdb8] text-sm sm:text-base mb-5">
+                  Acompanhe recortes de alto impacto, sínteses visuais e bastidores da operação diária.
+                </p>
+                <span class="era-subtitle text-xs inline-flex items-center gap-2 border-t border-[#2f2f2d] pt-3 w-full">
+                  VER PUBLICAÇÃO EM DESTAQUE <span>↗</span>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           04 / PODCAST ERA — SELO CIRCULAR OFICIAL (EXCELÊNCIA • REBELDIA • ARTE)
+           =================================================================== -->
+      <section id="era" class="py-20 md:py-28 bg-[radial-gradient(circle_at_25%_50%,rgba(255,255,255,0.06)_0%,#0b0b0a_72%)] border-b border-[#2f2f2d]">
+        <div class="kb-shell grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Medalhão Metálico Circular -->
+          <div class="lg:col-span-5 text-center">
+            <div class="era-medallion-wrapper">
+              <div class="era-medallion-outer">
+                <div class="era-medallion-inner">
+                  <span class="era-meta text-[10px] tracking-[0.2em] bronze-tag mb-1">
+                    EXCELÊNCIA • REBELDIA • ARTE
+                  </span>
+
+                  <!-- Ícone de Punho Erguido em Prata -->
+                  <svg viewBox="0 0 80 68" class="w-16 h-14 mb-1" aria-hidden="true">
+                    <rect x="18" y="8" width="44" height="28" rx="6" fill="#f4f4f2" stroke="#0a0a0a" stroke-width="2.5"/>
+                    <rect x="23" y="34" width="34" height="16" rx="3" fill="#dcdcd6" stroke="#0a0a0a" stroke-width="2.5"/>
+                    <line x1="29" y1="8" x2="29" y2="23" stroke="#141413" stroke-width="2"/>
+                    <line x1="40" y1="8" x2="40" y2="23" stroke="#141413" stroke-width="2"/>
+                    <line x1="51" y1="8" x2="51" y2="23" stroke="#141413" stroke-width="2"/>
+                  </svg>
+
+                  <span class="era-meta text-[10px] tracking-[0.26em] text-[#dcdcd6]">PODCAST</span>
+                  <strong class="era-title text-6xl sm:text-7xl leading-[0.88] my-0.5">ERA</strong>
+
+                  <!-- Louros na base do emblema -->
+                  <svg viewBox="0 0 180 34" class="w-36 h-7 mt-1" aria-hidden="true">
+                    <path d="M90,28 Q52,25 28,6" fill="none" stroke="#d4d4ce" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M90,28 Q128,25 152,6" fill="none" stroke="#d4d4ce" stroke-width="2.2" stroke-linecap="round"/>
+                    <ellipse cx="66" cy="24" rx="7" ry="3" transform="rotate(-14 66 24)" fill="#d4d4ce"/>
+                    <ellipse cx="48" cy="17" rx="7" ry="3" transform="rotate(-28 48 17)" fill="#d4d4ce"/>
+                    <ellipse cx="35" cy="10" rx="7" ry="3" transform="rotate(-40 35 10)" fill="#d4d4ce"/>
+                    <ellipse cx="114" cy="24" rx="7" ry="3" transform="rotate(14 114 24)" fill="#d4d4ce"/>
+                    <ellipse cx="132" cy="17" rx="7" ry="3" transform="rotate(28 132 17)" fill="#d4d4ce"/>
+                    <ellipse cx="145" cy="10" rx="7" ry="3" transform="rotate(40 145 10)" fill="#d4d4ce"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <p class="era-meta text-xs bronze-tag mt-6">● TRANSMISSÃO DOCUMENTAL ERA / BR</p>
+          </div>
+
+          <!-- Manifesto do Podcast -->
+          <div class="lg:col-span-7">
+            <p class="kb-index text-sm mb-3">[ 04 / PODCAST ERA ]</p>
+            <h2 class="text-4xl sm:text-6xl leading-[0.98] mb-6">
+              CONVERSAS QUE <em>EXPANDEM</em> FRONTEIRAS.
+            </h2>
+            <p class="text-[#c6c6c1] text-base sm:text-lg leading-relaxed max-w-2xl mb-7">
+              Uma marca com voz e estética próprias. Sob o lema <strong class="text-white">EXCELÊNCIA • REBELDIA • ARTE</strong> e o espírito histórico de quem nunca recua diante do desafio, o <strong class="text-white">Podcast ERA</strong> abre espaço para ideias, debates, entrevistas e pontos de vista fora do roteiro convencional.
+            </p>
+
+            <div class="flex flex-wrap gap-2.5 mb-8">
+              <span class="badge bg-[#1a1a19] border border-[#6e6e69] px-3.5 py-1.5 text-xs">EXCELÊNCIA</span>
+              <span class="badge bg-[#1a1a19] border border-[#6e6e69] px-3.5 py-1.5 text-xs">REBELDIA</span>
+              <span class="badge bg-[#1a1a19] border border-[#6e6e69] px-3.5 py-1.5 text-xs">ARTE</span>
+              <span class="badge bg-[#1a1a19] border border-[#c5b37a]/60 px-3.5 py-1.5 text-xs bronze-tag">A COBRA ESTÁ FUMANDO</span>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a class="kb-button kb-button-primary px-6 py-3.5 text-sm font-bold" href="https://www.youtube.com/@kleitonbortoli" target="_blank" rel="noopener noreferrer">
+                ASSISTIR NO YOUTUBE ↗
+              </a>
+              <a class="kb-button kb-outline px-6 py-3.5 text-sm font-bold" href="#contato">
+                PROPOR PAUTA / CONEXÃO ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           05 / IDENTIDADE NA RUA (LOJA CONCEITO)
+           =================================================================== -->
+      <section id="loja" class="py-20 md:py-28 border-b border-[#2f2f2d]">
+        <div class="kb-shell">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <p class="kb-index text-sm mb-3">[ 05 / IDENTIDADE NA RUA ]</p>
+              <h2 class="text-4xl sm:text-6xl leading-none">
+                VISTA A <em>IDEIA.</em>
+              </h2>
+            </div>
+            <p class="text-[#b5b5b0] text-sm sm:text-base max-w-md leading-relaxed">
+              O conceito de peças autorais de Kleiton Bortoli e do Podcast ERA na paleta Prata Escovada, Carvão &amp; Aço Documental.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Peça 01: Camiseta ERA -->
+            <div class="card overflow-hidden flex flex-col justify-between">
+              <div class="h-[320px] bg-[radial-gradient(circle,#262624_0%,#0f0f0e_82%)] relative grid place-items-center border-b border-[#2f2f2d]">
+                <span class="absolute top-3 left-3 bg-[#080808]/90 border border-[#686863] px-2.5 py-1 era-meta text-[10px] text-[#f4f4f2]">
+                  CONCEITO / PRÉVIA 01
+                </span>
+                <div class="kb-shirt">
+                  <strong class="font-['Oswald'] text-5xl tracking-tight">ERA<small class="text-xs align-top bronze-tag">™</small></strong>
+                  <span class="era-meta text-[9px] text-[#cfcfca] tracking-widest mt-1">SEM FRONTEIRAS</span>
+                </div>
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <h3 class="text-2xl">CAMISETA ERA</h3>
+                  <p class="era-meta text-xs mt-1">CONCEITO DE COLEÇÃO // MALHA PESADA P&amp;B</p>
+                </div>
+                <span class="text-[#f4f4f2] font-['Oswald'] text-2xl">↗</span>
+              </div>
+            </div>
+
+            <!-- Peça 02: Boné ERA -->
+            <div class="card overflow-hidden flex flex-col justify-between">
+              <div class="h-[320px] bg-[radial-gradient(circle,#2a2923_0%,#0f0f0e_82%)] relative grid place-items-center border-b border-[#2f2f2d]">
+                <span class="absolute top-3 left-3 bg-[#080808]/90 border border-[#686863] px-2.5 py-1 era-meta text-[10px] text-[#f4f4f2]">
+                  CONCEITO / PRÉVIA 02
+                </span>
+                <div class="kb-cap">
+                  <div class="kb-cap-crown">ERA</div>
+                  <span class="kb-cap-brim"></span>
+                </div>
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <h3 class="text-2xl">BONÉ DOCUMENTAL ERA</h3>
+                  <p class="era-meta text-xs mt-1">CHUMBO ESCURO &amp; BORDADO PRATA</p>
+                </div>
+                <span class="text-[#f4f4f2] font-['Oswald'] text-2xl">↗</span>
+              </div>
+            </div>
+
+            <!-- Peça 03: Coleção Kleiton -->
+            <div class="card overflow-hidden flex flex-col justify-between">
+              <div class="h-[320px] bg-[radial-gradient(circle,#222220_0%,#0c0c0b_82%)] relative grid place-items-center border-b border-[#2f2f2d]">
+                <span class="absolute top-3 left-3 bg-[#080808]/90 border border-[#686863] px-2.5 py-1 era-meta text-[10px] text-[#f4f4f2]">
+                  CONCEITO / PRÉVIA 03
+                </span>
+                <div class="text-center -rotate-6">
+                  <div class="era-title text-8xl leading-none">
+                    KB<span class="bronze-tag text-4xl">///</span>
+                  </div>
+                  <small class="era-meta text-[10px] bronze-tag block mt-3 tracking-widest">
+                    INDEPENDENTE POR NATUREZA
+                  </small>
+                </div>
+              </div>
+              <div class="p-5 flex items-center justify-between">
+                <div>
+                  <h3 class="text-2xl">COLEÇÃO KLEITON</h3>
+                  <p class="era-meta text-xs mt-1">IDENTIDADE AUTORAL // ARQUIVO ERA</p>
+                </div>
+                <span class="text-[#f4f4f2] font-['Oswald'] text-2xl">↗</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 border border-dashed border-[#6e6e69] bg-[#141413] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <strong class="era-subtitle text-xs bronze-tag">ESTOQUE: AINDA NÃO DISPONÍVEL</strong>
+            <span class="era-meta text-xs">AS PEÇAS ACIMA SÃO CONCEITOS VISUAIS DA MARCA, NÃO PRODUTOS À VENDA NO MOMENTO.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           06 / TEATRO DE OPERAÇÕES — MAPA TÁTICO ERA / FEB (LEAFLET P&B)
+           =================================================================== -->
+      <section id="mapa-tatico" class="py-20 md:py-28 bg-[#0c0c0b] border-b border-[#2f2f2d] relative">
+        <div class="kb-shell">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+              <p class="kb-index text-sm mb-3">[ 06 / CARTOGRAFIA DOCUMENTAL &amp; TEATRO DE OPERAÇÕES ]</p>
+              <h2 class="text-4xl sm:text-6xl leading-none">
+                MAPA TÁTICO <em>ERA.</em>
+              </h2>
+            </div>
+            <p class="text-[#b5b5b0] text-sm sm:text-base max-w-md leading-relaxed">
+              Rastreamento das bases de operação no Brasil, conexões de tecnologia e marcos históricos da <strong class="text-white">FEB</strong> ("A Cobra Está Fumando") que fundamentam o Podcast ERA.
+            </p>
+          </div>
+
+          <!-- Barra de Filtros Táticos e Visão de Câmera -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[#2f2f2d]">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar pontos do mapa">
+              <button type="button" class="map-filter-btn active-filter px-4 py-2 text-xs font-bold" data-category="ALL">
+                ◆ TODOS OS PONTOS (05)
+              </button>
+              <button type="button" class="map-filter-btn px-4 py-2 text-xs font-bold" data-category="OPERACAO_BR">
+                ● BASES &amp; CONEXÕES BRASIL
+              </button>
+              <button type="button" class="map-filter-btn px-4 py-2 text-xs font-bold" data-category="MEMORIA_FEB">
+                ✳ MEMÓRIA HISTÓRICA FEB (ITÁLIA)
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-focus-br" class="kb-button kb-outline px-3.5 py-2 text-xs">
+                ⌖ FOCAR BRASIL
+              </button>
+              <button type="button" id="btn-focus-feb" class="kb-button kb-outline px-3.5 py-2 text-xs">
+                ⌖ TEATRO FEB 1945
+              </button>
+              <button type="button" id="btn-focus-global" class="kb-button kb-outline px-3.5 py-2 text-xs">
+                🌐 VISÃO ATLÂNTICA
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Principal: Mapa Leaflet (Esquerda) + Fichas de Operação (Direita) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div class="lg:col-span-8 flex flex-col">
+              <div class="relative w-full h-[440px] sm:h-[540px] border border-[#2f2f2d] border-l-[3px] border-l-[#f4f4f2] bg-[#0c0c0b]">
+                <div id="era-tactical-map" class="map-container w-full h-full z-10" aria-label="Mapa Tático Podcast ERA"></div>
+                <div class="tactical-grid-overlay"></div>
+
+                <div class="absolute top-3 right-3 z-[450] bg-[#080808]/92 border border-[#686863] px-3 py-1.5 pointer-events-none">
+                  <span class="era-meta text-[11px] text-[#f4f4f2] block">ARQUIVO CARTOGRÁFICO // ERA-FEB</span>
+                  <span id="map-active-sector" class="coordinates text-[10px] bronze-tag">SETOR ATIVO: OPERAÇÃO BRASIL &amp; ATLÂNTICO</span>
+                </div>
+              </div>
+
+              <div class="bg-[#141413] border border-t-0 border-[#2f2f2d] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="inline-block w-2 h-2 bg-[#f4f4f2]"></span>
+                  <span id="hud-coordinates" class="coordinates text-xs text-[#f4f4f2]">
+                    CURSOR: LAT -28.7839° // LNG -51.6100°
+                  </span>
+                </div>
+                <span class="era-meta text-[11px] text-[#8c8c87]">
+                  CLIQUE EM UM MARCADOR OU FICHA LATERAL PARA ABRIR O DOSSIÊ
+                </span>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 flex flex-col">
+              <div class="panel bg-[#141413] border border-[#2f2f2d] p-4 flex flex-col h-full max-h-[585px]">
+                <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#2f2f2d]">
+                  <div>
+                    <h4 class="text-sm font-bold tracking-wider">FICHAS DE OPERAÇÃO</h4>
+                    <span class="era-meta text-[11px]">DOSSIÊS GEORREFERENCIADOS</span>
+                  </div>
+                  <span id="dossier-count-badge" class="badge bg-[#1f1f1d] border border-[#6e6e69] px-2.5 py-0.5 text-xs">
+                    05 ATIVOS
+                  </span>
+                </div>
+
+                <div id="tactical-dossier-list" class="dossier-scroll overflow-y-auto space-y-3 pr-1 flex-1">
+                  <!-- Preenchido dinamicamente via JavaScript -->
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           07 / COMUNIDADE & TERMINAL ERA
+           =================================================================== -->
+      <section id="comunidade" class="py-20 md:py-28 bg-[#111110] border-b border-[#2f2f2d]">
+        <div class="kb-shell grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <p class="kb-index text-sm mb-3">[ 07 / PRÓXIMO CAPÍTULO ]</p>
+            <h2 class="text-4xl sm:text-6xl leading-[0.98] mb-6">
+              NÃO É UMA AUDIÊNCIA.<br>
+              <em>É UMA REDE.</em>
+            </h2>
+            <p class="text-[#c2c2bd] text-base sm:text-lg leading-relaxed max-w-xl">
+              Uma comunidade em planejamento para aprofundar conteúdo estratégico, conectar construtores de alto nível e explorar novas oportunidades tecnológicas no Brasil.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="card p-6 sm:p-8 bg-[#0b0b0a]">
+              <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#2f2f2d]">
+                <span class="era-meta text-xs text-[#f4f4f2]">● TERMINAL ERA // COMUNIDADE</span>
+                <span class="coordinates text-[11px] bronze-tag">SSH // ARQUIVO 2026</span>
+              </div>
+              <div class="font-['JetBrains_Mono'] text-sm sm:text-base leading-loose text-[#dcdcd6]">
+                &gt; iniciando_conexão_segura...<br>
+                &gt; autenticando_protocolo: <span class="bronze-tag">ERA_TRINCHEIRA_FEB</span><br>
+                &gt; sincronizando_ideias_sem_fronteiras<br>
+                &gt; status_novos_membros: <span class="text-white font-bold">EM_BREVE</span><span class="terminal-cursor">_</span>
+              </div>
+              <div class="mt-6 pt-3 border-t border-[#2f2f2d] flex justify-between items-center">
+                <small class="era-meta text-[11px]">ESTÁGIO 01 / EM PLANEJAMENTO</small>
+                <small class="era-meta text-[11px] bronze-tag">BRASIL</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           08 / CONTATO & PRÓXIMO MOVIMENTO
+           =================================================================== -->
+      <section id="contato" class="py-20 md:py-28">
+        <div class="kb-shell grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-8">
+            <p class="kb-index text-sm mb-3">[ 08 / PRÓXIMO MOVIMENTO ]</p>
+            <h2 class="text-4xl sm:text-6xl leading-[0.98] mb-6">
+              TODA MUDANÇA COMEÇA<br>
+              COM UMA <em>CONVERSA.</em>
+            </h2>
+            <p class="text-[#c2c2bd] text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+              Quer conhecer a consultoria, estruturar uma assessoria ou propor uma parceria estratégica com o Podcast ERA? Acione os canais oficiais abaixo.
+            </p>
+
+            <div class="flex flex-wrap gap-3">
+              <a
+                class="kb-button kb-button-primary px-6 py-3.5 text-sm font-bold"
+                href="https://www.youtube.com/@kleitonbortoli"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                VISITAR YOUTUBE OFICIAL ↗
+              </a>
+              <a
+                class="kb-button kb-outline px-6 py-3.5 text-sm font-bold"
+                href="https://www.instagram.com/reel/DeLQhvrTkAJ/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ACESSAR INSTAGRAM ↗
+              </a>
+              <button
+                type="button"
+                id="copy-domain-btn"
+                class="kb-button kb-outline px-5 py-3.5 text-sm font-bold"
+              >
+                ⧉ COPIAR LINK DO PORTAL
+              </button>
+            </div>
+            <p id="copy-feedback" class="era-meta text-xs bronze-tag mt-3 hidden">
+              ✓ ENDEREÇO KLEITONBORTOLI.COM COPIADO PARA A ÁREA DE TRANSFERÊNCIA.
+            </p>
+          </div>
+
+          <!-- Carimbo Militar Operação Brasil -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <div class="kb-stamp">
+              <strong class="era-title text-3xl leading-none">OPERAÇÃO<br>BRASIL</strong>
+              <b class="era-subtitle text-sm bronze-tag">KB // ERA</b>
+              <small class="era-meta text-[10px]">EXCELÊNCIA • REBELDIA • ARTE</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         RODAPÉ OFICIAL
+         =================================================================== -->
+    <footer class="bg-[#060606] border-t border-[#2f2f2d] py-10">
+      <div class="kb-shell flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="font-['Oswald'] text-2xl font-bold tracking-wider text-white">
+            KLEITON <span class="bronze-tag">BORTOLI</span>
+          </div>
+          <small class="era-meta text-[11px] block mt-1">
+            MARCA PESSOAL × PODCAST ERA • EXCELÊNCIA • REBELDIA • ARTE
+          </small>
+        </div>
+
+        <nav class="flex flex-wrap gap-5" aria-label="Links do rodapé">
+          <a class="kb-nav-link text-xs" href="#inicio">TOPO ↑</a>
+          <a class="kb-nav-link text-xs" href="#servicos">SERVIÇOS</a>
+          <a class="kb-nav-link text-xs" href="#era">ERA</a>
+          <a class="kb-nav-link text-xs" href="#loja">LOJA</a>
+          <a class="kb-nav-link text-xs text-[#f4f4f2]" href="#mapa-tatico">MAPA TÁTICO</a>
+          <a class="kb-nav-link text-xs" href="https://www.youtube.com/@kleitonbortoli" target="_blank" rel="noopener noreferrer">YOUTUBE ↗</a>
+        </nav>
+
+        <span class="coordinates text-xs text-[#8c8c87]">BRASIL // 2026</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Leaflet JS para o Mapa Tático -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. CONTROLE DO MENU MOBILE & UTILITÁRIO DE CÓPIA
+         ===================================================================== */
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-menu-drawer');
+
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', function () {
+          mobileDrawer.classList.toggle('hidden');
+        });
+
+        mobileDrawer.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileDrawer.classList.add('hidden');
+          });
+        });
+      }
+
+      const copyBtn = document.getElementById('copy-domain-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = 'https://kleitonbortoli.com';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            if (copyFeedback) {
+              copyFeedback.classList.remove('hidden');
+              setTimeout(function () {
+                copyFeedback.classList.add('hidden');
+              }, 3500);
+            }
+          } catch (err) {
+            console.warn('Não foi possível copiar automaticamente:', err);
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* =====================================================================
+         2. DADOS DOS DOSSIÊS GEORREFERENCIADOS — MAPA TÁTICO ERA / FEB
+         ===================================================================== */
+      const TACTICAL_POINTS = [
+        {
+          id: 'KB_001',
+          code: 'OP-BR // 001',
+          category: 'OPERACAO_BR',
+          categoryLabel: 'BASE CENTRAL',
+          title: 'CENTRAL DE OPERAÇÕES — SERRA GAÚCHA (RS)',
+          coordsText: '28°47\'02"S 51°36\'36"W',
+          lat: -28.7839,
+          lng: -51.6100,
+          zoom: 8,
+          status: 'ONLINE // TRANSMISSÃO ATIVA',
+          summary: 'Quartel-general de estratégia, consultoria tecnológica e estúdio base do Podcast ERA no Rio Grande do Sul.',
+          linkText: 'INICIAR CONVERSA ↗',
+          linkHref: '#contato'
+        },
+        {
+          id: 'KB_002',
+          code: 'OP-BR // 002',
+          category: 'OPERACAO_BR',
+          categoryLabel: 'CONEXÃO SUL',
+          title: 'FRENTE PORTO ALEGRE — ECOSSISTEMA & REDE',
+          coordsText: '30°02\'04"S 51°13\'03"W',
+          lat: -30.0346,
+          lng: -51.2177,
+          zoom: 8,
+          status: 'ARTICULAÇÃO ESTRATÉGICA',
+          summary: 'Eixo de conexão empresarial, inovação aplicada, encontros presenciais e expansão de repertório no Sul do Brasil.',
+          linkText: 'VER FORMATOS DE ATUAÇÃO ↗',
+          linkHref: '#servicos'
+        },
+        {
+          id: 'KB_003',
+          code: 'OP-BR // 003',
+          category: 'OPERACAO_BR',
+          categoryLabel: 'EIXO NACIONAL',
+          title: 'SÃO PAULO — TECNOLOGIA & TRANSMISSÕES',
+          coordsText: '23°33\'01"S 46°38\'00"W',
+          lat: -23.5505,
+          lng: -46.6333,
+          zoom: 7,
+          status: 'PONTE DE MERCADO',
+          summary: 'Hub nacional de conexões tecnológicas, convidados fora do roteiro e parcerias estratégicas Sem Fronteiras.',
+          linkText: 'ACESSAR TRANSMISSÕES ↗',
+          linkHref: '#conteudo'
+        },
+        {
+          id: 'FEB_001',
+          code: 'MEM-FEB // 1945-A',
+          category: 'MEMORIA_FEB',
+          categoryLabel: 'MEMÓRIA FEB',
+          title: 'MONTE CASTELO (ITÁLIA) — A COBRA ESTÁ FUMANDO',
+          coordsText: '44°13\'17"N 10°57\'13"E',
+          lat: 44.2214,
+          lng: 10.9536,
+          zoom: 10,
+          status: 'ARQUIVO HISTÓRICO // 21 FEV 1945',
+          summary: 'Marco da Força Expedicionária Brasileira nos Apeninos. Inspiração direta para o arquivo documental P&B e o lema Excelência, Rebeldia e Arte.',
+          linkText: 'CONHECER O PODCAST ERA ↗',
+          linkHref: '#era'
+        },
+        {
+          id: 'FEB_002',
+          code: 'MEM-FEB // 1945-B',
+          category: 'MEMORIA_FEB',
+          categoryLabel: 'MEMÓRIA FEB',
+          title: 'MONTESE (ITÁLIA) — VANGUARDA & CORAGEM',
+          coordsText: '44°16\'10"N 10°59\'46"E',
+          lat: 44.2694,
+          lng: 10.9961,
+          zoom: 10,
+          status: 'ARQUIVO HISTÓRICO // 14 ABR 1945',
+          summary: 'Operação histórica no teatro italiano — símbolo de determinação, pensamento independente e ação firme em cenários exigentes.',
+          linkText: 'LER O MANIFESTO ↗',
+          linkHref: '#manifesto'
+        }
+      ];
+
+      /* =====================================================================
+         3. INICIALIZAÇÃO DO MAPA TÁTICO LEAFLET
+         ===================================================================== */
+      function initTacticalMap() {
+        const mapContainer = document.getElementById('era-tactical-map');
+        const dossierListEl = document.getElementById('tactical-dossier-list');
+        const hudCoordsEl = document.getElementById('hud-coordinates');
+        const activeSectorEl = document.getElementById('map-active-sector');
+        const countBadgeEl = document.getElementById('dossier-count-badge');
+
+        if (!mapContainer || typeof L === 'undefined') {
+          if (mapContainer) {
+            mapContainer.innerHTML = '<div class="w-full h-full flex items-center justify-center p-6 text-center era-meta text-xs text-[#f4f4f2]">MODO OFFLINE: BIBLIOTECA CARTOGRÁFICA INDISPONÍVEL NO NAVEGADOR.</div>';
+          }
+          return;
+        }
+
+        const map = L.map('era-tactical-map', {
+          center: [-27.2, -49.5],
+          zoom: 5,
+          minZoom: 2,
+          maxZoom: 16,
+          zoomControl: true,
+          scrollWheelZoom: false
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap // ARQUIVO DOCUMENTAL ERA',
+          maxZoom: 18
+        }).addTo(map);
+
+        // Rota pontilhada em aço/bronze ligando Brasil ao teatro histórico da FEB
+        L.polyline(
+          [
+            [-28.7839, -51.6100],
+            [-23.5505, -46.6333],
+            [44.2214, 10.9536]
+          ],
+          {
+            color: '#c5b37a',
+            weight: 1.5,
+            opacity: 0.55,
+            dashArray: '6, 8'
+          }
+        ).addTo(map);
+
+        const markersById = new Map();
+        let activeCategory = 'ALL';
+        let selectedPointId = 'KB_001';
+
+        function createEraIcon(category) {
+          const isFeb = category === 'MEMORIA_FEB';
+          return L.divIcon({
+            className: 'era-custom-div-icon',
+            html:
+              '<div class="era-marker-pin">' +
+                '<span class="era-marker-pulse"></span>' +
+                '<span class="era-marker-core ' + (isFeb ? 'feb-core' : '') + '"></span>' +
+              '</div>',
+            iconSize: [24, 24],
+            iconAnchor: [12, 12],
+            popupAnchor: [0, -12]
+          });
+        }
+
+        function buildPopupHtml(pt) {
+          return (
+            '<div style="min-width:230px; max-width:275px; padding:4px 2px;">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #2f2f2d; padding-bottom:6px; margin-bottom:8px;">' +
+                '<span class="era-meta" style="color:#f4f4f2; font-size:10px;">' + pt.code + '</span>' +
+                '<span class="coordinates" style="font-size:10px; color:#c5b37a;">' + pt.categoryLabel + '</span>' +
+              '</div>' +
+              '<div style="font-family:\'Oswald\',sans-serif; font-size:16px; font-weight:700; letter-spacing:0.04em; color:#ffffff; text-transform:uppercase; line-height:1.2; margin-bottom:6px;">' +
+                pt.title +
+              '</div>' +
+              '<div class="coordinates" style="font-size:10px; color:#c5b37a; margin-bottom:8px;">⌖ ' + pt.coordsText + '</div>' +
+              '<p style="font-size:12px; line-height:1.55; color:#cccccc; margin:0 0 10px 0;">' + pt.summary + '</p>' +
+              '<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #2f2f2d; padding-top:8px;">' +
+                '<span class="era-meta" style="font-size:9px; color:#a8a8a3;">' + pt.status + '</span>' +
+                '<a href="' + pt.linkHref + '" style="font-family:\'Oswald\',sans-serif; font-size:11px; color:#f4f4f2; text-decoration:none; letter-spacing:0.06em;">' + pt.linkText + '</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        function renderTacticalPoints() {
+          markersById.forEach(function (marker) {
+            map.removeLayer(marker);
+          });
+          markersById.clear();
+          dossierListEl.innerHTML = '';
+
+          const filtered = TACTICAL_POINTS.filter(function (pt) {
+            return activeCategory === 'ALL' || pt.category === activeCategory;
+          });
+
+          if (countBadgeEl) {
+            const num = filtered.length < 10 ? '0' + filtered.length : String(filtered.length);
+            countBadgeEl.textContent = num + ' ATIVOS';
+          }
+
+          filtered.forEach(function (pt) {
+            const marker = L.marker([pt.lat, pt.lng], {
+              icon: createEraIcon(pt.category)
+            }).addTo(map);
+
+            marker.bindPopup(buildPopupHtml(pt));
+            marker.on('click', function () {
+              selectedPointId = pt.id;
+              highlightActiveCard();
+              if (activeSectorEl) {
+                activeSectorEl.textContent = 'ALVO: ' + pt.title;
+              }
+            });
+
+            markersById.set(pt.id, marker);
+
+            const cardEl = document.createElement('article');
+            cardEl.className = 'card p-3.5 cursor-pointer ' + (pt.id === selectedPointId ? 'active-dossier' : '');
+            cardEl.setAttribute('data-point-id', pt.id);
+            cardEl.innerHTML =
+              '<div class="flex items-center justify-between gap-2 mb-1">' +
+                '<span class="era-meta text-[10px] bronze-tag">' + pt.code + '</span>' +
+                '<span class="coordinates text-[10px]">' + pt.coordsText + '</span>' +
+              '</div>' +
+              '<h5 class="font-[\'Oswald\'] text-base uppercase tracking-wide text-[#f4f4f2] leading-snug mb-1.5">' +
+                pt.title +
+              '</h5>' +
+              '<p class="text-xs text-[#bdbdb8] leading-relaxed mb-2">' +
+                pt.summary +
+              '</p>' +
+              '<div class="flex items-center justify-between pt-2 border-t border-[#2f2f2d]">' +
+                '<span class="era-meta text-[9px] text-[#9c9c97]">● ' + pt.status + '</span>' +
+                '<span class="era-subtitle text-[10px]">FOCAR ALVO ⌖</span>' +
+              '</div>';
+
+            cardEl.addEventListener('click', function () {
+              selectedPointId = pt.id;
+              highlightActiveCard();
+              map.flyTo([pt.lat, pt.lng], pt.zoom, { duration: 1.2 });
+              setTimeout(function () {
+                marker.openPopup();
+              }, 650);
+              if (activeSectorEl) {
+                activeSectorEl.textContent = 'ALVO: ' + pt.title;
+              }
+            });
+
+            dossierListEl.appendChild(cardEl);
+          });
+        }
+
+        function highlightActiveCard() {
+          dossierListEl.querySelectorAll('[data-point-id]').forEach(function (el) {
+            if (el.getAttribute('data-point-id') === selectedPointId) {
+              el.classList.add('active-dossier');
+            } else {
+              el.classList.remove('active-dossier');
+            }
+          });
+        }
+
+        map.on('mousemove', function (e) {
+          if (hudCoordsEl) {
+            const lat = e.latlng.lat.toFixed(4);
+            const lng = e.latlng.lng.toFixed(4);
+            hudCoordsEl.textContent = 'CURSOR: LAT ' + lat + '° // LNG ' + lng + '°';
+          }
+        });
+
+        document.querySelectorAll('.map-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.map-filter-btn').forEach(function (b) {
+              b.classList.remove('active-filter');
+            });
+            btn.classList.add('active-filter');
+
+            activeCategory = btn.getAttribute('data-category') || 'ALL';
+            renderTacticalPoints();
+
+            if (activeCategory === 'OPERACAO_BR') {
+              map.flyTo([-27.2, -49.5], 5, { duration: 1.1 });
+              if (activeSectorEl) activeSectorEl.textContent = 'SETOR ATIVO: BASES DE OPERAÇÃO BRASIL';
+            } else if (activeCategory === 'MEMORIA_FEB') {
+              map.flyTo([44.245, 10.975], 10, { duration: 1.3 });
+              if (activeSectorEl) activeSectorEl.textContent = 'SETOR ATIVO: TEATRO DE OPERAÇÕES FEB (ITÁLIA 1945)';
+            } else {
+              map.flyTo([10.0, -20.0], 3, { duration: 1.2 });
+              if (activeSectorEl) activeSectorEl.textContent = 'SETOR ATIVO: VISÃO INTEGRADA BRASIL ↔ EUROPA';
+            }
+          });
+        });
+
+        const btnBr = document.getElementById('btn-focus-br');
+        const btnFeb = document.getElementById('btn-focus-feb');
+        const btnGlobal = document.getElementById('btn-focus-global');
+
+        if (btnBr) {
+          btnBr.addEventListener('click', function () {
+            map.flyTo([-27.5, -50.2], 6, { duration: 1.1 });
+            if (activeSectorEl) activeSectorEl.textContent = 'SETOR ATIVO: EIXO SUL / SUDESTE — BRASIL';
+          });
+        }
+
+        if (btnFeb) {
+          btnFeb.addEventListener('click', function () {
+            map.flyTo([44.245, 10.975], 11, { duration: 1.3 });
+            if (activeSectorEl) activeSectorEl.textContent = 'SETOR ATIVO: LINHA GÓTICA — MONTE CASTELO & MONTESE';
+          });
+        }
+
+        if (btnGlobal) {
+          btnGlobal.addEventListener('click', function () {
+            map.flyTo([10.0, -20.0], 3, { duration: 1.2 });
+            if (activeSectorEl) activeSectorEl.textContent = 'SETOR ATIVO: ROTA ATLÂNTICA SEM FRONTEIRAS';
+          });
+        }
+
+        window.addEventListener('resize', function () {
+          map.invalidateSize();
+        });
+
+        renderTacticalPoints();
+
+        setTimeout(function () {
+          map.invalidateSize();
+          const initialMarker = markersById.get('KB_001');
+          if (initialMarker) {
+            initialMarker.openPopup();
+          }
+        }, 400);
+      }
+
+      window.addEventListener('load', initTacticalMap);
+    })();
+  </script>
+</body>
+</html>
