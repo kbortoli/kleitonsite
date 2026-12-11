@@ -880,380 +880,482 @@
         </div>
       </section>
 
-    <!-- ==========================================================================
-     ABA MANIFESTO — ENGENHARIA REVERSA DO PODER E DO FUTURO
+   <!-- ==========================================================================
+     ABA MANIFESTO — PALETA P&B DOCUMENTAL + EXPANSÃO / RECOLHIMENTO
      ========================================================================== -->
-<section class="kb-manifesto era-manifesto-doc" id="manifesto">
+<section class="kb-manifesto era-manifesto-stealth" id="manifesto">
   <style>
-    #manifesto.era-manifesto-doc {
-      --m-bg: var(--era-bg-surface, #121212);
-      --m-card: var(--era-bg-card, #181818);
-      --m-border: var(--era-border-metal, #2e2e2e);
-      --m-gold: var(--era-gold-accent, #d4af37);
-      --m-olive: var(--era-feb-olive, #2f3a28);
-      --m-text: var(--era-silver-light, #eaeaea);
-      --m-muted: var(--era-silver-mid, #a8a8a8);
-      background-color: var(--m-bg) !important;
+    #manifesto.era-manifesto-stealth {
+      --ms-bg: #080808;
+      --ms-surface: #0e0e0e;
+      --ms-card: #121212;
+      --ms-border: #242424;
+      --ms-border-gold: rgba(184, 156, 93, 0.55);
+      --ms-gold: #b89c5d;
+      --ms-white: #f2f2f0;
+      --ms-silver: #a8a8a8;
+      --ms-muted: #787878;
+      background-color: var(--ms-bg) !important;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(47, 58, 40, 0.42) 0%, transparent 55%),
-        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.015) 0px, rgba(255, 255, 255, 0.015) 1px, transparent 1px, transparent 2px) !important;
-      color: var(--m-text) !important;
-      padding: 100px 0 !important;
-      border-top: 1px solid var(--m-border);
-      border-bottom: 1px solid var(--m-border);
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) !important;
+      background-size: 48px 48px !important;
+      color: var(--ms-white) !important;
+      padding: 92px 0 !important;
+      border-top: 1px solid var(--ms-border);
+      border-bottom: 1px solid var(--ms-border);
+      position: relative;
     }
 
-    #manifesto .era-m-container {
-      width: min(1180px, calc(100% - 48px));
+    #manifesto .ms-shell {
+      width: min(1140px, calc(100% - 48px));
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 48px;
-      align-items: start;
     }
 
-    /* Coluna Lateral (Ficha Documental Fixa) */
-    #manifesto .era-m-sidebar {
-      position: sticky;
-      top: 104px;
-      background: var(--m-card);
-      border: 1px solid var(--m-border);
-      border-left: 3px solid var(--m-gold);
-      padding: 24px;
-      border-radius: 2px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+    /* Kicker estilo "OPERAÇÃO: CONHECIMENTO SEM FRONTEIRAS /001 • A COBRA ESTÁ FUMANDO" */
+    #manifesto .ms-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: 'Oswald', sans-serif !important;
+      font-size: 0.85rem !important;
+      font-weight: 600;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase;
+      color: var(--ms-white) !important;
+      margin-bottom: 22px;
     }
 
-    #manifesto .era-m-tag {
+    #manifesto .ms-kicker-box {
+      display: inline-block;
+      width: 12px;
+      height: 7px;
+      background: var(--ms-white);
+      transform: skewX(-18deg);
+    }
+
+    #manifesto .ms-kicker-meta {
       font-family: 'JetBrains Mono', monospace !important;
       font-size: 0.78rem !important;
-      letter-spacing: 0.14em !important;
-      color: var(--m-gold) !important;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 14px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ms-gold) !important;
     }
 
-    #manifesto .era-m-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-      padding-top: 18px;
-      border-top: 1px solid var(--m-border);
-    }
-
-    #manifesto .era-m-nav a {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem;
-      color: var(--m-muted);
-      text-decoration: none;
-      line-height: 1.4;
-      padding: 6px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
-      transition: color 0.2s ease, padding-left 0.2s ease;
-    }
-
-    #manifesto .era-m-nav a:hover {
-      color: var(--m-gold);
-      padding-left: 6px;
-    }
-
-    #manifesto .era-m-status {
-      margin-top: 18px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem;
-      color: #8f9a89;
-      background: rgba(47, 58, 40, 0.35);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      padding: 8px 10px;
-    }
-
-    /* Cabeçalho Principal do Manifesto */
-    #manifesto .era-m-header {
-      margin-bottom: 36px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--m-border);
-    }
-
-    #kb-portal #manifesto h2.era-m-title,
-    #manifesto h2.era-m-title {
+    /* Título em Degradê Metálico Prata/Chumbo (idêntico à imagem) */
+    #kb-portal #manifesto h2.ms-title,
+    #manifesto h2.ms-title {
       font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(2rem, 4vw, 3.2rem) !important;
-      line-height: 1.08 !important;
-      letter-spacing: 0.03em !important;
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem) !important;
+      line-height: 0.96 !important;
+      letter-spacing: 0.01em !important;
       text-transform: uppercase !important;
       font-weight: 700 !important;
-      margin: 10px 0 24px 0 !important;
-      max-width: 100% !important;
-      background: linear-gradient(180deg, #ffffff 15%, #a8a8a8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin: 0 0 26px 0 !important;
+      max-width: 920px !important;
+      background: linear-gradient(180deg, #e6e6e6 0%, #8f8f8f 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      text-shadow: none !important;
     }
 
-    #manifesto .era-m-lead {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.18rem;
-      line-height: 1.65;
-      color: #ffffff;
+    /* Resumo Sempre Visível */
+    #manifesto .ms-summary-lead {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 1.12rem !important;
+      line-height: 1.68 !important;
+      color: #dedede !important;
+      max-width: 780px;
+      margin: 0 0 14px 0 !important;
       font-weight: 500;
-      background: linear-gradient(90deg, rgba(47, 58, 40, 0.55) 0%, rgba(24, 24, 24, 0.4) 100%);
-      border-left: 3px solid var(--m-gold);
-      padding: 18px 22px;
-      margin-bottom: 20px !important;
     }
 
-    #manifesto .era-m-intro {
-      font-family: 'Inter', sans-serif;
-      font-size: 1.02rem;
-      line-height: 1.8;
-      color: #d0d0d0;
-      margin: 0 !important;
+    #manifesto .ms-summary-sub {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.98rem !important;
+      line-height: 1.75 !important;
+      color: var(--ms-silver) !important;
+      max-width: 780px;
+      margin: 0 0 32px 0 !important;
     }
 
-    /* Blocos Numerados (Capítulos 1, 2 e 3) */
-    #manifesto .era-m-chapters {
+    /* Barra de Botões (Idêntica aos botões da imagem enviada) */
+    #manifesto .ms-actions {
       display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    #manifesto .era-m-card {
-      background: var(--m-card);
-      border: 1px solid var(--m-border);
-      border-left: 3px solid var(--m-gold);
-      border-radius: 2px;
-      padding: 34px 36px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
-    }
-
-    #kb-portal #manifesto h3.era-m-chapter-title,
-    #manifesto h3.era-m-chapter-title {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(1.35rem, 2.3vw, 1.85rem) !important;
-      line-height: 1.2 !important;
-      letter-spacing: 0.04em !important;
-      text-transform: uppercase !important;
-      color: var(--m-gold) !important;
-      -webkit-text-fill-color: var(--m-gold) !important;
-      background: none !important;
-      margin: 0 0 20px 0 !important;
-    }
-
-    #manifesto .era-m-card p {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.98rem;
-      line-height: 1.8;
-      color: #d4d4d4;
-      margin: 0 0 16px 0 !important;
-    }
-
-    #manifesto .era-m-card p:last-child {
-      margin-bottom: 0 !important;
-    }
-
-    #manifesto .era-m-card em {
-      color: #ffffff;
-      font-style: italic;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.5);
-    }
-
-    /* Listas de Diretrizes */
-    #manifesto .era-m-list {
-      list-style: none;
-      padding: 0;
-      margin: 20px 0 22px 0;
-      display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: center;
       gap: 14px;
+      margin-bottom: 34px;
     }
 
-    #manifesto .era-m-list li {
-      background: rgba(10, 10, 10, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-left: 2px solid var(--m-gold);
-      padding: 14px 18px;
-      font-family: 'Inter', sans-serif;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #cccccc;
+    #manifesto button.ms-btn-primary {
+      appearance: none;
+      cursor: pointer;
+      font-family: 'Oswald', sans-serif !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+      background-color: #ececea !important;
+      color: #0a0a0a !important;
+      border: 1px solid #ececea !important;
+      border-radius: 2px !important;
+      padding: 14px 26px !important;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: none !important;
+      transition: background-color 0.2s ease, transform 0.2s ease;
     }
 
-    #manifesto .era-m-list li strong {
-      color: var(--m-gold);
-      font-weight: 600;
+    #manifesto button.ms-btn-primary:hover {
+      background-color: #ffffff !important;
+      color: #000000 !important;
+      transform: translateY(-1px);
     }
 
-    /* Frase de Impacto / Fechamento de Seção */
-    #manifesto .era-m-callout {
-      margin-top: 20px !important;
-      padding: 14px 18px;
-      background: rgba(47, 58, 40, 0.35);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
+    #manifesto button.ms-btn-gold-outline,
+    #manifesto a.ms-btn-dark-outline {
+      appearance: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif !important;
+      font-size: 0.9rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase !important;
+      background-color: rgba(14, 14, 14, 0.9) !important;
+      color: #f2f2f0 !important;
+      border: 1px solid var(--ms-border-gold) !important;
+      border-radius: 2px !important;
+      padding: 14px 22px !important;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: none !important;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    #manifesto a.ms-btn-dark-outline {
+      border-color: #2f2f2f !important;
+    }
+
+    #manifesto button.ms-btn-gold-outline:hover,
+    #manifesto a.ms-btn-dark-outline:hover {
+      border-color: var(--ms-gold) !important;
+      background-color: #171717 !important;
       color: #ffffff !important;
     }
 
-    /* Assinatura Oficial */
-    #manifesto .era-m-signature {
-      margin-top: 32px;
-      padding: 26px 32px;
-      background: linear-gradient(135deg, rgba(47, 58, 40, 0.45) 0%, rgba(20, 20, 20, 0.95) 100%);
-      border: 1px solid var(--m-gold);
-      border-radius: 2px;
+    /* Linha de Índices Inferior (01 / ... 02 / ... 03 / ...) */
+    #manifesto .ms-index-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #1e1e1e;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 0.76rem !important;
+      letter-spacing: 0.08em;
+      color: var(--ms-muted);
+      text-transform: uppercase;
+    }
+
+    #manifesto .ms-index-strip b {
+      color: var(--ms-white);
+      font-weight: 600;
+    }
+
+    /* Área Expansível / Recolhível */
+    #manifesto .ms-collapsible {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, margin-top 0.3s ease;
+      margin-top: 0;
+    }
+
+    #manifesto.is-expanded .ms-collapsible {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 38px;
+    }
+
+    #manifesto .ms-collapsible-inner {
+      overflow: hidden;
+    }
+
+    /* Capítulos Internos */
+    #manifesto .ms-chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-top: 6px;
+    }
+
+    #manifesto .ms-card {
+      background: var(--ms-card) !important;
+      border: 1px solid var(--ms-border) !important;
+      border-left: 2px solid var(--ms-gold) !important;
+      border-radius: 2px !important;
+      padding: 32px 34px;
+    }
+
+    #manifesto .ms-card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      color: var(--ms-gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    #kb-portal #manifesto h3.ms-card-title,
+    #manifesto h3.ms-card-title {
+      font-family: 'Oswald', sans-serif !important;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem) !important;
+      line-height: 1.2 !important;
+      letter-spacing: 0.03em !important;
+      text-transform: uppercase !important;
+      color: #e8e8e6 !important;
+      -webkit-text-fill-color: #e8e8e6 !important;
+      background: none !important;
+      margin: 0 0 18px 0 !important;
+    }
+
+    #manifesto .ms-card p {
+      font-family: 'Inter', sans-serif !important;
+      font-size: 0.97rem !important;
+      line-height: 1.8 !important;
+      color: #bdbdbd !important;
+      margin: 0 0 15px 0 !important;
+    }
+
+    #manifesto .ms-card p:last-child {
+      margin-bottom: 0 !important;
+    }
+
+    #manifesto .ms-card em {
+      color: #ffffff;
+      font-style: italic;
+      border-bottom: 1px solid var(--ms-border-gold);
+    }
+
+    /* Lista de Tópicos */
+    #manifesto .ms-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    #manifesto .ms-list li {
+      background: #0b0b0b;
+      border: 1px solid #1f1f1f;
+      padding: 14px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      line-height: 1.7;
+      color: #c4c4c4;
+    }
+
+    #manifesto .ms-list li strong {
+      color: #f2f2f0;
+      font-weight: 600;
+    }
+
+    #manifesto .ms-highlight {
+      margin-top: 18px !important;
+      padding: 14px 18px;
+      background: #0d0d0d;
+      border: 1px solid var(--ms-border-gold);
+      color: #f2f2f0 !important;
+      font-weight: 500;
+    }
+
+    /* Rodapé do Manifesto + Botão Inferior de Recolher */
+    #manifesto .ms-footer {
+      margin-top: 26px;
+      padding: 24px 28px;
+      background: #0d0d0d;
+      border: 1px solid var(--ms-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
       flex-wrap: wrap;
+      gap: 20px;
     }
 
-    #manifesto .era-m-sig-name {
+    #manifesto .ms-sig-name {
       font-family: 'Oswald', sans-serif;
-      font-size: 1.5rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #ffffff;
+      color: #f2f2f0;
       display: block;
     }
 
-    #manifesto .era-m-sig-role {
+    #manifesto .ms-sig-role {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
-      color: var(--m-gold);
+      font-size: 0.78rem;
+      color: var(--ms-gold);
       letter-spacing: 0.04em;
       margin-top: 4px;
       display: block;
     }
 
-    #manifesto .era-m-sig-seal {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      color: var(--m-muted);
-      border: 1px solid var(--m-border);
-      padding: 8px 12px;
-      background: rgba(10, 10, 10, 0.7);
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 920px) {
-      #manifesto.era-manifesto-doc {
-        padding: 72px 0 !important;
+    @media (max-width: 768px) {
+      #manifesto.era-manifesto-stealth {
+        padding: 68px 0 !important;
       }
-      #manifesto .era-m-container {
-        grid-template-columns: 1fr;
+      #manifesto .ms-shell {
         width: calc(100% - 32px);
-        gap: 28px;
       }
-      #manifesto .era-m-sidebar {
-        position: static;
+      #manifesto .ms-card {
+        padding: 24px 18px;
       }
-      #manifesto .era-m-card {
-        padding: 24px 20px;
+      #manifesto .ms-actions button,
+      #manifesto .ms-actions a {
+        width: 100%;
+        justify-content: center;
+      }
+      #manifesto .ms-index-strip {
+        gap: 14px;
       }
     }
   </style>
 
-  <div class="era-m-container">
-    <!-- Painel Lateral de Navegação do Manifesto -->
-    <aside class="era-m-sidebar">
-      <span class="era-m-tag">[ 01 / O MANIFESTO ]</span>
-      <div style="font-family: 'Oswald', sans-serif; font-size: 1.25rem; letter-spacing: 0.05em; text-transform: uppercase; color: #fff;">
-        DOSSIÊ DE MÉTODO &amp; VISÃO
-      </div>
-      <nav class="era-m-nav" aria-label="Capítulos do Manifesto">
-        <a href="#manifesto-cap-1">01 // Ciência Política Aplicada à Comunidade</a>
-        <a href="#manifesto-cap-2">02 // Digitalização, Engenharia Reversa e P&amp;D</a>
-        <a href="#manifesto-cap-3">03 // O Horizonte é a Indústria 5.0</a>
-      </nav>
-      <div class="era-m-status">
-        ● ARQUIVO ATIVO // KB-ERA
-      </div>
-    </aside>
+  <div class="ms-shell">
+    <!-- Cabeçalho Compacto Sempre Visível -->
+    <div class="ms-kicker">
+      <span class="ms-kicker-box"></span>
+      <span>MANIFESTO: DOSSIÊ DE MÉTODO</span>
+      <span class="ms-kicker-meta">/001 &bull; KLEITON BORTOLI</span>
+    </div>
 
-    <!-- Conteúdo Integral do Manifesto -->
-    <div class="era-m-body">
-      <header class="era-m-header">
-        <span class="era-m-tag">DOCUMENTO FUNDAMENTAL // KLEITON BORTOLI</span>
-        <h2 class="era-m-title">MANIFESTO: Engenharia Reversa do Poder e do Futuro</h2>
-        <p class="era-m-lead">
-          Não se inova uma máquina sem antes desmontá-la para entender como cada engrenagem funciona. O mesmo vale para uma cidade.
-        </p>
-        <p class="era-m-intro">
-          Meu trabalho nasce na fronteira exata entre a engenharia aplicada e a ciência política. Para muitos, tecnologia industrial e debate social parecem mundos separados. Para mim, são duas faces do mesmo método: observar estruturas que pararam no tempo, escanear suas falhas invisíveis e redesenhá-las para que voltem a servir às pessoas.
-        </p>
-      </header>
+    <h2 class="ms-title">ENGENHARIA REVERSA<br>DO PODER E DO FUTURO.</h2>
 
-      <div class="era-m-chapters">
-        <!-- Capítulo 1 -->
-        <article class="era-m-card" id="manifesto-cap-1">
-          <h3 class="era-m-chapter-title">1. Desmontando o Passado: Ciência Política Aplicada à Comunidade</h3>
-          <p>
-            Vivemos cercados por heranças que confundem obediência com respeito e posse com inteligência. Nascemos em uma cultura moldada pela rigidez, pelo medo do questionamento e pela ideia de que um título na parede, um cargo ou um CNPJ bastam para silenciar o diálogo. Enquanto as praças físicas se esvaziam, a vida pública migrou para telas que funcionam como vitrines de vaidade e competição, e não como espaços reais de conexão humana.
-          </p>
-          <p>
-            O que muitos viram nos últimos meses nas minhas redes como humor, ironia ou provocação nunca foi acaso — foi pesquisa de campo. Foi um trabalho contínuo de catalogação sociológica e intervenção comunitária que está dando origem ao livro e pesquisa acadêmica <em>A Política do Inbox</em>.
-          </p>
-          <p>
-            Assumi, muitas vezes, o papel estratégico do provocador porque entendi uma regra básica do nosso tempo: em uma sociedade anestesiada pela aparência e blindada pelo orgulho, a solenidade é ignorada, mas o riso e o desconforto furam qualquer bolha. Meu serviço público pela comunidade tem um objetivo claro:
-          </p>
-          <ul class="era-m-list">
-            <li><strong>Desconstruir a idolatria política:</strong> Lembrar diariamente que representantes públicos têm dois ouvidos e uma boca para escutar as dores reais da população, não para impor verdades.</li>
-            <li><strong>Hackear a atenção para gerar consciência:</strong> Usar as próprias regras dos algoritmos para transformar indignação em debate cívico, prestação de contas e defesa da diversidade — incluindo o respeito inegociável às pessoas neurodivergentes.</li>
-            <li><strong>Separar o palco do bastidor:</strong> Cobrar figuras públicas com rigor implacável no debate de ideias, preservando sempre o respeito às famílias e ao trabalho honesto de cada um.</li>
-          </ul>
-          <p class="era-m-callout">
-            Eu faço engenharia reversa do poder local para devolver ao cidadão comum a coragem de questionar.
-          </p>
-        </article>
+    <p class="ms-summary-lead">
+      Não se inova uma máquina sem antes desmontá-la para entender como cada engrenagem funciona. O mesmo vale para uma cidade.
+    </p>
+    <p class="ms-summary-sub">
+      Meu trabalho nasce na fronteira exata entre a engenharia aplicada e a ciência política. Para muitos, tecnologia industrial e debate social parecem mundos separados. Para mim, são duas faces do mesmo método: observar estruturas que pararam no tempo, escanear suas falhas invisíveis e redesenhá-las para que voltem a servir às pessoas.
+    </p>
 
-        <!-- Capítulo 2 -->
-        <article class="era-m-card" id="manifesto-cap-2">
-          <h3 class="era-m-chapter-title">2. Projetando o Amanhã: Digitalização, Engenharia Reversa e P&amp;D</h3>
-          <p>
-            Essa mesma inquietude analítica é o motor da minha atuação profissional no desenvolvimento e inovação de produtos.
-          </p>
-          <p>
-            A nossa região construiu sua força no trabalho duro e na manufatura tradicional. Mas o suor, sozinho, já não sustenta o futuro. Para que a nossa indústria continue viva, competitiva e relevante, precisamos substituir o improviso pela precisão digital.
-          </p>
-          <p>
-            Meu trabalho técnico consiste em traduzir o mundo físico para o mundo digital — e devolvê-lo ao mercado melhorado, otimizado e pronto para escalar:
-          </p>
-          <ul class="era-m-list">
-            <li><strong>Digitalização 3D e Engenharia Reversa:</strong> Captura precisa da geometria de peças, componentes e matrizes existentes. Transformo objetos físicos complexos — muitas vezes sem desenho técnico original ou fora de linha — em modelos digitais fiéis, permitindo recuperar ativos, corrigir falhas estruturais, nacionalizar peças e acelerar ciclos inteiros de projeto.</li>
-            <li><strong>Desenvolvimento e Inovação de Produtos:</strong> Criação de soluções do zero ou evolução de linhas existentes, reduzindo desperdício de matéria-prima, tempo de prototipagem e custos produtivos.</li>
-            <li><strong>Domínio da Indústria 4.0:</strong> Integração direta com as tecnologias de manufatura avançada, automação, modelagem paramétrica e inteligência de dados que garantem eficiência máxima no chão de fábrica.</li>
-          </ul>
-        </article>
+    <!-- Controles Principais -->
+    <div class="ms-actions">
+      <button
+        type="button"
+        class="ms-btn-primary"
+        id="ms-toggle-top"
+        aria-expanded="false"
+        aria-controls="ms-full-content"
+        onclick="(function(btn){var sec=document.getElementById('manifesto');var open=sec.classList.toggle('is-expanded');btn.setAttribute('aria-expanded',open);btn.querySelector('.ms-btn-label').textContent=open?'RECOLHER MANIFESTO':'LER MANIFESTO COMPLETO';btn.querySelector('.ms-btn-icon').textContent=open?'↑':'↓';})(this)"
+      >
+        <span class="ms-btn-label">LER MANIFESTO COMPLETO</span>
+        <span class="ms-btn-icon">↓</span>
+      </button>
 
-        <!-- Capítulo 3 -->
-        <article class="era-m-card" id="manifesto-cap-3">
-          <h3 class="era-m-chapter-title">3. O Horizonte é a Indústria 5.0</h3>
-          <p>
-            Dominar a Indústria 4.0 já é uma obrigação do presente; o meu foco está no passo seguinte.
-          </p>
-          <p>
-            A Indústria 4.0 nos entregou máquinas conectadas, automação e velocidade. Mas a Revolução Industrial 5.0 resgata aquilo que nenhuma máquina substitui: a centralidade humana, a sustentabilidade e a personalização inteligente.
-          </p>
-          <p>
-            Não acredito em tecnologia que transforma o trabalhador em uma peça descartável, assim como não acredito em política que transforma o cidadão em massa de manobra. A verdadeira inovação — aquela que projeto para os meus clientes e defendo para a minha cidade — acontece quando a precisão do escaneamento digital e da inteligência artificial trabalha lado a lado com a criatividade, a ética e a singularidade da mente humana.
-          </p>
-          <p>
-            Seja escaneando um componente mecânico complexo para criar um novo produto, seja escaneando as contradições da nossa sociedade para construir uma democracia mais madura, o meu compromisso é o mesmo: questionar o que está obsoleto, eliminar o desperdício e projetar um futuro onde a técnica sirva à vida humana — e nunca o contrário.
-          </p>
-        </article>
-      </div>
+      <a class="ms-btn-dark-outline" href="#servicos">
+        <span>&#9658; EXPLORAR ATUAÇÃO</span>
+      </a>
+    </div>
 
-      <!-- Assinatura -->
-      <footer class="era-m-signature">
-        <div>
-          <span class="era-m-sig-name">Kleiton Bortoli</span>
-          <span class="era-m-sig-role">Desenvolvimento &amp; Inovação de Produtos | Pesquisador em Ciência Política</span>
+    <div class="ms-index-strip">
+      <span><b>01</b> / CIÊNCIA POLÍTICA APLICADA</span>
+      <span><b>02</b> / DIGITALIZAÇÃO 3D &amp; ENGENHARIA REVERSA</span>
+      <span><b>03</b> / HORIZONTE INDÚSTRIA 5.0</span>
+    </div>
+
+    <!-- Conteúdo Completo (Inicia Recolhido) -->
+    <div class="ms-collapsible" id="ms-full-content">
+      <div class="ms-collapsible-inner">
+        <div class="ms-chapters">
+          <!-- Capítulo 1 -->
+          <article class="ms-card">
+            <span class="ms-card-num">CAPÍTULO 01 // COMUNIDADE &amp; PODER LOCAL</span>
+            <h3 class="ms-card-title">1. Desmontando o Passado: Ciência Política Aplicada à Comunidade</h3>
+            <p>
+              Vivemos cercados por heranças que confundem obediência com respeito e posse com inteligência. Nascemos em uma cultura moldada pela rigidez, pelo medo do questionamento e pela ideia de que um título na parede, um cargo ou um CNPJ bastam para silenciar o diálogo. Enquanto as praças físicas se esvaziam, a vida pública migrou para telas que funcionam como vitrines de vaidade e competição, e não como espaços reais de conexão humana.
+            </p>
+            <p>
+              O que muitos viram nos últimos meses nas minhas redes como humor, ironia ou provocação nunca foi acaso — foi pesquisa de campo. Foi um trabalho contínuo de catalogação sociológica e intervenção comunitária que está dando origem ao livro e pesquisa acadêmica <em>A Política do Inbox</em>.
+            </p>
+            <p>
+              Assumi, muitas vezes, o papel estratégico do provocador porque entendi uma regra básica do nosso tempo: em uma sociedade anestesiada pela aparência e blindada pelo orgulho, a solenidade é ignorada, mas o riso e o desconforto furam qualquer bolha. Meu serviço público pela comunidade tem um objetivo claro:
+            </p>
+            <ul class="ms-list">
+              <li><strong>Desconstruir a idolatria política:</strong> Lembrar diariamente que representantes públicos têm dois ouvidos e uma boca para escutar as dores reais da população, não para impor verdades.</li>
+              <li><strong>Hackear a atenção para gerar consciência:</strong> Usar as próprias regras dos algoritmos para transformar indignação em debate cívico, prestação de contas e defesa da diversidade — incluindo o respeito inegociável às pessoas neurodivergentes.</li>
+              <li><strong>Separar o palco do bastidor:</strong> Cobrar figuras públicas com rigor implacável no debate de ideias, preservando sempre o respeito às famílias e ao trabalho honesto de cada um.</li>
+            </ul>
+            <p class="ms-highlight">
+              Eu faço engenharia reversa do poder local para devolver ao cidadão comum a coragem de questionar.
+            </p>
+          </article>
+
+          <!-- Capítulo 2 -->
+          <article class="ms-card">
+            <span class="ms-card-num">CAPÍTULO 02 // PRECISÃO DIGITAL &amp; MANUFATURA</span>
+            <h3 class="ms-card-title">2. Projetando o Amanhã: Digitalização, Engenharia Reversa e P&amp;D</h3>
+            <p>
+              Essa mesma inquietude analítica é o motor da minha atuação profissional no desenvolvimento e inovação de produtos.
+            </p>
+            <p>
+              A nossa região construiu sua força no trabalho duro e na manufatura tradicional. Mas o suor, sozinho, já não sustenta o futuro. Para que a nossa indústria continue viva, competitiva e relevante, precisamos substituir o improviso pela precisão digital.
+            </p>
+            <p>
+              Meu trabalho técnico consiste em traduzir o mundo físico para o mundo digital — e devolvê-lo ao mercado melhorado, otimizado e pronto para escalar:
+            </p>
+            <ul class="ms-list">
+              <li><strong>Digitalização 3D e Engenharia Reversa:</strong> Captura precisa da geometria de peças, componentes e matrizes existentes. Transformo objetos físicos complexos — muitas vezes sem desenho técnico original ou fora de linha — em modelos digitais fiéis, permitindo recuperar ativos, corrigir falhas estruturais, nacionalizar peças e acelerar ciclos inteiros de projeto.</li>
+              <li><strong>Desenvolvimento e Inovação de Produtos:</strong> Criação de soluções do zero ou evolução de linhas existentes, reduzindo desperdício de matéria-prima, tempo de prototipagem e custos produtivos.</li>
+              <li><strong>Domínio da Indústria 4.0:</strong> Integração direta com as tecnologias de manufatura avançada, automação, modelagem paramétrica e inteligência de dados que garantem eficiência máxima no chão de fábrica.</li>
+            </ul>
+          </article>
+
+          <!-- Capítulo 3 -->
+          <article class="ms-card">
+            <span class="ms-card-num">CAPÍTULO 03 // CENTRALIDADE HUMANA</span>
+            <h3 class="ms-card-title">3. O Horizonte é a Indústria 5.0</h3>
+            <p>
+              Dominar a Indústria 4.0 já é uma obrigação do presente; o meu foco está no passo seguinte.
+            </p>
+            <p>
+              A Indústria 4.0 nos entregou máquinas conectadas, automação e velocidade. Mas a Revolução Industrial 5.0 resgata aquilo que nenhuma máquina substitui: a centralidade humana, a sustentabilidade e a personalização inteligente.
+            </p>
+            <p>
+              Não acredito em tecnologia que transforma o trabalhador em uma peça descartável, assim como não acredito em política que transforma o cidadão em massa de manobra. A verdadeira inovação — aquela que projeto para os meus clientes e defendo para a minha cidade — acontece quando a precisão do escaneamento digital e da inteligência artificial trabalha lado a lado com a criatividade, a ética e a singularidade da mente humana.
+            </p>
+            <p>
+              Seja escaneando um componente mecânico complexo para criar um novo produto, seja escaneando as contradições da nossa sociedade para construir uma democracia mais madura, o meu compromisso é o mesmo: questionar o que está obsoleto, eliminar o desperdício e projetar um futuro onde a técnica sirva à vida humana — e nunca o contrário.
+            </p>
+          </article>
         </div>
-        <div class="era-m-sig-seal">AUTENTICADO // ERA</div>
-      </footer>
+
+        <!-- Assinatura + Botão Inferior para Recolher e Voltar ao Topo da Seção -->
+        <footer class="ms-footer">
+          <div>
+            <span class="ms-sig-name">Kleiton Bortoli</span>
+            <span class="ms-sig-role">Desenvolvimento &amp; Inovação de Produtos | Pesquisador em Ciência Política</span>
+          </div>
+
+          <button
+            type="button"
+            class="ms-btn-gold-outline"
+            onclick="(function(){var sec=document.getElementById('manifesto');var topBtn=document.getElementById('ms-toggle-top');sec.classList.remove('is-expanded');if(topBtn){topBtn.setAttribute('aria-expanded','false');topBtn.querySelector('.ms-btn-label').textContent='LER MANIFESTO COMPLETO';topBtn.querySelector('.ms-btn-icon').textContent='↓';}sec.scrollIntoView({behavior:'smooth',block:'start'});})()"
+          >
+            <span>&#9650; RECOLHER MANIFESTO</span>
+          </button>
+        </footer>
+      </div>
     </div>
   </div>
 </section>
